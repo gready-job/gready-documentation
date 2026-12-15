@@ -19,9 +19,9 @@ Company labels are not normalized legal entities; aliases are not merged. The so
 
 <!-- BEGIN AUTO-UPDATED PUBLIC COUNTS -->
 - Last statistics change: **2026-12-15**
-- Active open-catalog vacancies: **66,551**
-- Vacancy pages in the public sitemap: **66,554**
-- Company pages in the public sitemap: **15,613**
+- Active open-catalog vacancies from the public API: **66,614**
+- Vacancy pages in the public sitemap: **66,614**
+- Company pages in the public sitemap: **15,652**
 - Other URLs in the public sitemap: **76**
 <!-- END AUTO-UPDATED PUBLIC COUNTS -->
 
