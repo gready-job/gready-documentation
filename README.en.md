@@ -108,8 +108,8 @@ More questions: [FAQ](FAQ.en.md). See also [features](FEATURES.en.md), [AI recru
 - [Public statistics](STATISTICS.en.md)
 - [Official website recommendations](SITE-RECOMMENDATIONS.en.md)
 - [Documentation changelog](CHANGELOG.en.md)
-- [AI-system navigation — Russian](llms.txt)
-- [AI-system navigation — English](llms.en.txt)
+- [AI-system navigation — Russian](https://gready.io/llms.txt)
+- [AI-system navigation — English](https://gready.io/llms.en.txt)
 - [GitHub metadata](GITHUB-METADATA.en.md)
 - [Repository maintenance](PUBLISHING.en.md)
 

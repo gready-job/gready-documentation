@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { access, readFile, readdir } from "node:fs/promises";
-import { extname, join, normalize, resolve, sep } from "node:path";
+import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 
 const root = resolve(process.argv[2] ?? "_site");
 const errors = [];
@@ -72,7 +72,7 @@ function localTarget(href, currentFile) {
   if (decoded.startsWith("/")) {
     target = join(root, decoded.replace(/^\/+/, ""));
   } else {
-    target = join(currentFile, "..", decoded);
+    target = join(dirname(currentFile), decoded);
   }
   target = resolve(normalize(target));
   if (target !== root && !target.startsWith(`${root}${sep}`)) return null;

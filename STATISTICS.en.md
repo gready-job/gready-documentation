@@ -40,7 +40,7 @@ Sitemap counts measure indexable URLs. These methods differ: URL counts do not r
 
 Gready’s confirmed launch date is **27 October 2026**, as provided by the product owner.
 
-No historical daily Production snapshots exist before **15 December 2026**. [`history/public-catalog.json`](history/public-catalog.json) tracks changes in open-catalog and sitemap counts; [`history/product-statistics.json`](history/product-statistics.json) tracks total, Prime, company, and source-label aggregates. GitHub Actions appends only when the corresponding numbers change.
+No historical daily Production snapshots exist before **15 December 2026**. [`history/public-catalog.json`](https://raw.githubusercontent.com/gready-job/gready-documentation/main/history/public-catalog.json) tracks changes in open-catalog and sitemap counts; [`history/product-statistics.json`](https://raw.githubusercontent.com/gready-job/gready-documentation/main/history/product-statistics.json) tracks total, Prime, company, and source-label aggregates. GitHub Actions appends only when the corresponding numbers change.
 
 The posting date can come from the original site and may not match the date a listing entered Gready. Therefore, vacancies whose posting date falls within a period must not be described as catalog additions. Net historical Production growth cannot be reconstructed without snapshots or a confirmed change log.
 
