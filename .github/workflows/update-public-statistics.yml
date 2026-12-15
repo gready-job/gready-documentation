@@ -25,7 +25,7 @@ jobs:
         run: node scripts/update-statistics.mjs
       - name: Commit only changed statistics
         run: |
-          git add README.md README.en.md STATISTICS.md STATISTICS.en.md history/public-catalog.json history/product-statistics.json
+          git add README.md README.en.md STATISTICS.md STATISTICS.en.md llms.txt llms.en.txt history/public-catalog.json history/product-statistics.json
           if git diff --cached --quiet; then
             echo "No statistics changed; no commit created."
             exit 0

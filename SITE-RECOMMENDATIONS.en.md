@@ -4,15 +4,18 @@ Checked on 15 December 2026. This note records the Production state and changes 
 
 ## Verified URLs
 
-- `https://gready.io/llms.txt` returns **200** with `Content-Type: text/plain; charset=utf-8`. Its expanded Russian version is prepared in the workspace.
-- `https://gready.io/llms.en.txt` is not published yet; the English version is prepared and will be available after the next website publish.
-- `https://gready.io/robots.txt` allows site pages and the sitemap but excludes `/api/`. Keep that rule; the guides link to public documentation for current aggregate counts instead of the API.
+- `https://gready.io/llms.txt` returns **200** with `Content-Type: text/plain; charset=utf-8`; Production still serves the previous file.
+- `https://gready.io/llms.en.txt` currently returns **404**. The updated Russian and English files will be available after the next website publish.
+- The prepared Production routes generate statistics server-side from `GET /api/public-statistics`, without client-side JavaScript. They use `Cache-Control: public, max-age=60, stale-while-revalidate=60`; the API caches its aggregate separately.
+- `robots.txt` allows site pages and the sitemap but excludes `/api/`. The guides do not link to the API; the server uses it only to retrieve aggregates.
 - `/about`, `/prime`, `/public-offer`, `/privacy`, `/terms`, `/countries/russia`, `/specializations/igaming`, `/specializations/saas`, and `/blog` return **200**.
 - Public documentation is available without sign-in: https://github.com/gready-job/gready-documentation
 
 ## Language-file coverage
 
-The prepared files summarize Gready’s audience, geography and job categories, AI recruiter, free and Prime access, launch date, and service limitations. They link to frequently used official pages and matching public documentation in each language. Dynamic counts are linked to the maintained statistics document instead of being embedded. Prices include their verification date and a link to the active public offer.
+The prepared files summarize Gready’s audience, geography and job categories, AI recruiter, free and Prime access, launch date, and service limitations. In Production, counters will be generated from the public aggregate API without republishing the site. GitHub documentation updates its snapshot from the same API through a daily workflow. Prices include their verification date and a link to the active public offer.
+
+Availability checks did not confirm `https://docs.gready.io/`; `https://gready.io/llms-full.txt` returned **404**. Neither URL is included.
 
 ## Keeping the information accurate
 

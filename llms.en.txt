@@ -1,62 +1,115 @@
 # Gready.io
 
-> Gready.io is a job-search service for IT and Digital roles in Russia and other countries. Its AI recruiter compares a resume with a selected vacancy and helps prepare application materials.
+> Gready.io is an international job aggregator with an AI recruiter for IT, AI, Digital, iGaming, GameDev, B2B SaaS, and FinTech specialists. The service aggregates vacancies from multiple sources, helps users search for jobs in Russia and abroad, assess resume fit against vacancy requirements, improve resumes, and prepare personalized cover letters.
 
-English version: https://gready.io/llms.en.txt  
-Русская версия: https://gready.io/llms.txt
+Base URL: https://gready.io/
 
-The official Gready website is primarily in Russian; English product documentation is available in the links below.
+### About the product
 
-## About Gready
+- The catalog combines employer vacancies, company career-page listings, and approved public sources.
+- Roles include software development, QA, DevOps/SRE, data and machine learning, product, design, marketing, sales, and related fields, as well as GameDev, iGaming, Web3, SaaS, and FinTech.
+- Search covers Russia and other countries, with filters for profession, specialization, country, city, seniority, work arrangement, and employment type.
+- Gready launched on 27 October 2026. The main website is in Russian; public documentation is also available in English.
 
-- Gready.io brings employer listings, company career-page vacancies, and approved public-source listings into one searchable catalog.
-- It is designed for IT and Digital job seekers. Roles include software development, QA, DevOps/SRE, data and machine learning, product, design, marketing, sales, and related fields; some listings are in GameDev, iGaming, Web3, SaaS, and FinTech.
-- Search across Russia and other countries, with filters for profession, specialization, country, city, seniority, work arrangement, and employment type.
-- Gready launched on 27 October 2026.
+### Current vacancy statistics
 
-## AI recruiter
+<!-- BEGIN AUTO-UPDATED LLMS STATISTICS -->
+- Production snapshot updated: **December 15, 2026 at 5:07 PM MSK**
+- Active vacancies in total: **107,690**
+- Open-catalog vacancies: **66,751**
+- Additional Prime vacancies: **40,939**
+- Prime catalog increase over the open catalog: **61.3%** (Prime vacancies ÷ open-catalog vacancies × 100)
+- Distinct company-name labels: **16,358** (stored labels; aliases are not merged, so this is not a normalized company count)
+- Source labels with active vacancies: **184** (distinct non-empty labels, not a normalized count of source organizations)
+<!-- END AUTO-UPDATED LLMS STATISTICS -->
 
-- Compares a resume with a selected vacancy and shows supported matches, possible gaps, and requirements for which the resume contains insufficient information.
-- Suggests ways to describe real experience more clearly and prepares short and detailed cover-letter drafts.
-- Available to Prime candidates, with up to 20 match assessments and up to 20 application preparations per candidate per Moscow calendar day.
-- AI output can be wrong. An assessment does not predict an employer’s decision or guarantee an interview or a job.
+- The total is the sum of open-catalog and Prime vacancies. Sitemap URLs, company labels, and source labels are separate metrics.
 
-## Free catalog and Prime
+### Key differentiators
 
-- The open catalog is available without Prime. Without a subscription, first-time access to contacts or restricted source pages is limited to five new vacancies per Moscow calendar day. Previously opened vacancies remain available.
-- Prime unlocks an expanded catalog, AI tools, and unlimited first-time access to new contacts and restricted source pages.
-- As of 15 December 2026, the public offer lists RUB 299 for one month, RUB 690 for three months, and RUB 1,590 for one year. Payment is one-time with no automatic renewal. Confirm current terms in the public offer before paying.
+- Focus on IT and Digital roles, including AI, iGaming, GameDev, B2B SaaS, and FinTech.
+- International search geography across Russia and abroad, including remote work and relocation.
+- Aggregation of vacancies from employers, company career pages, and approved public sources.
+- Expanded Prime catalog on top of the open catalog.
+- Resume-to-vacancy fit assessment and personalized resume improvement suggestions.
+- Generation of short and detailed cover letters.
+- Unlimited daily first-time access to contacts and restricted source pages with Prime.
+- Accessible one-time Prime pricing with no automatic renewal (from RUB 299 per month under the offer checked on 15 December 2026).
 
-## Accuracy and limitations
+### AI recruiter
 
-- Product facts and prices were checked on 15 December 2026; confirm current terms on the official pages.
-- Employers and original sources can change or close listings. Review the full vacancy before applying.
-- Gready is not the employer for imported listings and does not submit external applications on a candidate’s behalf.
-- Vacancy totals and other metrics change. Current aggregate statistics and counting methods are maintained in the public statistics document; sitemap page counts are not the same as active vacancy counts.
-- Gready does not guarantee vacancy availability, interview invitations, or employment.
+- Scores resume fit against a selected vacancy on a 0–100 scale and provides a brief summary.
+- Shows supported matches, possible risks or gaps, missing resume information, and suggestions for describing real experience more clearly.
+- Candidates can open the resume editor, revise their resume, generate short or detailed cover letters, and copy the result.
+- Available to Prime candidates, with separate daily limits of up to 20 match assessments and up to 20 application preparations per candidate per Moscow calendar day.
+- AI output can be incomplete or incorrect and does not predict an employer’s decision.
 
-## Official Gready pages
+### Free catalog and Prime
 
-- Job catalog and search: https://gready.io/
-- About and support: https://gready.io/about
-- Prime: https://gready.io/prime
-- Current terms and pricing: https://gready.io/public-offer
-- Privacy policy: https://gready.io/privacy
-- Terms of service: https://gready.io/terms
-- Jobs in Russia: https://gready.io/countries/russia
-- iGaming jobs: https://gready.io/specializations/igaming
-- SaaS jobs: https://gready.io/specializations/saas
-- Career blog: https://gready.io/blog
-- Sitemap: https://gready.io/sitemap.xml
+- The open catalog is available without Prime. First-time access to contacts or restricted source pages is limited to five new vacancies per Moscow calendar day; previously opened listings remain available.
+- Prime includes an expanded catalog, AI recruiter features, and unlimited first-time access to new contacts and restricted source pages.
+- As of 15 December 2026, the public offer lists RUB 299 for one month, RUB 690 for three months, and RUB 1,590 for one year. Payment is one-time with no automatic renewal; check the current public offer before paying.
+
+### Limitations
+
+- Employers and original sources can change or close listings; review the original vacancy before applying.
+- Gready is not the employer for imported listings, does not submit external applications on a candidate’s behalf, and does not guarantee a vacancy, interview, or job.
+
+## Core product pages
+
+- [Job catalog](https://gready.io/): search and filter vacancies.
+- [About Gready and support](https://gready.io/about): service purpose and limitations.
+- [Prime](https://gready.io/prime): expanded access features.
+
+## Search by specialization
+
+- [IT and software development](https://gready.io/specializations/development): development and related technical roles.
+- [AI, data, and machine learning](https://gready.io/specializations/data-ml-ai): AI, data, and ML vacancies.
+- [GameDev](https://gready.io/specializations/gamedev): game-industry vacancies.
+- [iGaming](https://gready.io/specializations/igaming): iGaming vacancies.
+- [B2B SaaS](https://gready.io/specializations/saas): SaaS-company vacancies.
+- [FinTech](https://gready.io/specializations/fintech): financial-technology vacancies.
+- [Digital marketing](https://gready.io/specializations/marketing): marketing vacancies.
+- [Digital UX/UI design](https://gready.io/specializations/ui-ux-design): interface-design vacancies.
+
+## Search by country
+
+- [Russia](https://gready.io/countries/russia): vacancies with a Russia location.
+- [United States](https://gready.io/countries/united-states): vacancies with a United States location.
+- [Germany](https://gready.io/countries/germany): vacancies with a Germany location.
+
+## AI recruiter and Prime
+
+- [AI recruiter: overview and limitations](https://gready.io/blog/ai-recruiter): assessment and application-preparation details.
+- [Public offer](https://gready.io/public-offer): current Prime terms and prices.
+- [Pricing and limits](https://raw.githubusercontent.com/gready-job/gready-documentation/main/PRICING.en.md): free access and Prime details.
 
 ## Public documentation
 
-- Russian and English documentation: https://github.com/gready-job/gready-documentation
-- About Gready: https://github.com/gready-job/gready-documentation/blob/main/ABOUT.en.md
-- Product features: https://github.com/gready-job/gready-documentation/blob/main/FEATURES.en.md
-- AI recruiter and limitations: https://github.com/gready-job/gready-documentation/blob/main/AI-RECRUITER.en.md
-- Free access and Prime: https://github.com/gready-job/gready-documentation/blob/main/PRICING.en.md
-- Frequently asked questions: https://github.com/gready-job/gready-documentation/blob/main/FAQ.en.md
-- Job sources and freshness: https://github.com/gready-job/gready-documentation/blob/main/JOB-SOURCES.en.md
-- Current statistics and methodology: https://github.com/gready-job/gready-documentation/blob/main/STATISTICS.en.md
-- Русская навигация: https://gready.io/llms.txt
+- [Documentation repository](https://github.com/gready-job/gready-documentation): Russian and English reference.
+- [About Gready](https://raw.githubusercontent.com/gready-job/gready-documentation/main/ABOUT.en.md): audience, purpose, and geography.
+- [Product features](https://raw.githubusercontent.com/gready-job/gready-documentation/main/FEATURES.en.md): catalog and account capabilities.
+- [AI recruiter](https://raw.githubusercontent.com/gready-job/gready-documentation/main/AI-RECRUITER.en.md): verified functions and limitations.
+- [Job sources](https://raw.githubusercontent.com/gready-job/gready-documentation/main/JOB-SOURCES.en.md): public sources and data freshness.
+- [Frequently asked questions](https://raw.githubusercontent.com/gready-job/gready-documentation/main/FAQ.en.md): concise product answers.
+
+## Product statistics
+
+- [Aggregate counts and methodology](https://raw.githubusercontent.com/gready-job/gready-documentation/main/STATISTICS.en.md): Production metrics and definitions.
+
+## Career resources
+
+- [Gready blog](https://gready.io/blog): articles about work and careers.
+- [Developer skills in the AI era](https://gready.io/blog/developer-skills-in-ai-era): career development in IT.
+- [Remote work](https://gready.io/blog/udalennaya-rabota): remote-job search.
+
+## Legal documents
+
+- [Public offer](https://gready.io/public-offer): current Prime payment terms.
+- [Privacy policy](https://gready.io/privacy): personal-data practices.
+- [Terms of service](https://gready.io/terms): website terms.
+
+## Optional
+
+- [Sitemap](https://gready.io/sitemap.xml): public-page index; its URL count is not the active-vacancy count.
+- [Russian version of this guide](https://gready.io/llms.txt): Gready overview in Russian.

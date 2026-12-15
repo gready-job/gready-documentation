@@ -94,7 +94,7 @@ test("unchanged fallback metrics do not write files", async (t) => {
   const fixture = await createFixture();
   t.after(() => rm(fixture.temporaryDirectory, { recursive: true, force: true }));
   await withFetch(t, {});
-  const files = ["README.md", "STATISTICS.md", "history/public-catalog.json", "history/product-statistics.json"];
+  const files = ["README.md", "STATISTICS.md", "llms.txt", "llms.en.txt", "history/public-catalog.json", "history/product-statistics.json"];
   const before = await contents(fixture.docsDirectory, files);
 
   await fixture.updateStatistics();
@@ -144,11 +144,19 @@ test("new aggregate metrics update both language blocks and separate histories",
 
   const readme = await readFile(join(fixture.docsDirectory, "README.md"), "utf8");
   const statistics = await readFile(join(fixture.docsDirectory, "STATISTICS.en.md"), "utf8");
+  const russianLlms = await readFile(join(fixture.docsDirectory, "llms.txt"), "utf8");
+  const englishLlms = await readFile(join(fixture.docsDirectory, "llms.en.txt"), "utf8");
   const publicHistory = JSON.parse(await readFile(join(fixture.docsDirectory, "history/public-catalog.json"), "utf8"));
   const productHistory = JSON.parse(await readFile(join(fixture.docsDirectory, "history/product-statistics.json"), "utf8"));
   assert.match(readme, /Активные вакансии всего: \*\*100\*\*/u);
   assert.match(readme, /Вакансии открытого каталога: \*\*60\*\*/u);
   assert.match(statistics, /Active vacancies, total: \*\*100\*\*/u);
+  assert.match(russianLlms, /Активные вакансии всего: \*\*100\*\*/u);
+  assert.match(russianLlms, /Прирост каталога с Праймом относительно открытого: \*\*66,7%\*\*/u);
+  assert.match(russianLlms, /алиасы не объединяются/u);
+  assert.match(englishLlms, /Active vacancies in total: \*\*100\*\*/u);
+  assert.match(englishLlms, /Prime catalog increase over the open catalog: \*\*66\.7%\*\*/u);
+  assert.match(englishLlms, /aliases are not merged/u);
   assert.equal(publicHistory.length, 2);
   assert.equal(productHistory.length, 2);
   assert.equal(productHistory.at(-1).activeSourceLabels, 4);
@@ -172,7 +180,7 @@ test("malformed aggregate counts fail without modifying published documentation"
   const fixture = await createFixture();
   t.after(() => rm(fixture.temporaryDirectory, { recursive: true, force: true }));
   await withFetch(t, { aggregateStatus: 200, aggregate: { activeVacancies: 999 } });
-  const files = ["README.md", "STATISTICS.md", "history/public-catalog.json", "history/product-statistics.json"];
+  const files = ["README.md", "STATISTICS.md", "llms.txt", "llms.en.txt", "history/public-catalog.json", "history/product-statistics.json"];
   const before = await contents(fixture.docsDirectory, files);
 
   await assert.rejects(fixture.updateStatistics(), /unexpected response shape/u);

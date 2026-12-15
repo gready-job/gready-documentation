@@ -11,6 +11,8 @@ const BLOCK_START = "<!-- BEGIN AUTO-UPDATED PUBLIC COUNTS -->";
 const BLOCK_END = "<!-- END AUTO-UPDATED PUBLIC COUNTS -->";
 const PRODUCT_BLOCK_START = "<!-- BEGIN AUTO-UPDATED PRODUCT COUNTS -->";
 const PRODUCT_BLOCK_END = "<!-- END AUTO-UPDATED PRODUCT COUNTS -->";
+const LLMS_BLOCK_START = "<!-- BEGIN AUTO-UPDATED LLMS STATISTICS -->";
+const LLMS_BLOCK_END = "<!-- END AUTO-UPDATED LLMS STATISTICS -->";
 
 async function fetchResponse(url, accept = "application/json, application/xml, text/xml") {
   if (url.protocol !== "https:" || url.origin !== ORIGIN) {
@@ -188,6 +190,43 @@ function renderProductBlock(counts, locale) {
   ].join("\n");
 }
 
+function renderLlmsProductBlock(counts, locale) {
+  const number = (value) => grouped(value, locale);
+  const timestamp = new Intl.DateTimeFormat(locale, {
+    timeZone: "Europe/Moscow",
+    dateStyle: "long",
+    timeStyle: "short",
+  }).format(new Date(counts.asOf));
+  const percent = counts.openCatalogVacancies > 0
+    ? `${new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+      .format((counts.primeVacancies / counts.openCatalogVacancies) * 100)}%`
+    : locale === "ru-RU" ? "не рассчитывается" : "not available";
+  if (locale === "ru-RU") {
+    return [
+      LLMS_BLOCK_START,
+      `- Снимок Production обновлён: **${timestamp} MSK**`,
+      `- Активные вакансии всего: **${number(counts.activeVacancies)}**`,
+      `- Вакансии открытого каталога: **${number(counts.openCatalogVacancies)}**`,
+      `- Дополнительные вакансии Прайма: **${number(counts.primeVacancies)}**`,
+      `- Прирост каталога с Праймом относительно открытого: **${percent}** (вакансии Прайма ÷ вакансии открытого каталога × 100)`,
+      `- Различные названия компаний: **${number(counts.companyLabels)}** (названия в данных; алиасы не объединяются, это не число нормализованных компаний)`,
+      `- Метки источников с активными вакансиями: **${number(counts.activeSourceLabels)}** (различные непустые подписи, не число нормализованных организаций-источников)`,
+      LLMS_BLOCK_END,
+    ].join("\n");
+  }
+  return [
+    LLMS_BLOCK_START,
+    `- Production snapshot updated: **${timestamp} MSK**`,
+    `- Active vacancies in total: **${number(counts.activeVacancies)}**`,
+    `- Open-catalog vacancies: **${number(counts.openCatalogVacancies)}**`,
+    `- Additional Prime vacancies: **${number(counts.primeVacancies)}**`,
+    `- Prime catalog increase over the open catalog: **${percent}** (Prime vacancies ÷ open-catalog vacancies × 100)`,
+    `- Distinct company-name labels: **${number(counts.companyLabels)}** (stored labels; aliases are not merged, so this is not a normalized company count)`,
+    `- Source labels with active vacancies: **${number(counts.activeSourceLabels)}** (distinct non-empty labels, not a normalized count of source organizations)`,
+    LLMS_BLOCK_END,
+  ].join("\n");
+}
+
 function replaceBlock(contents, filename, startMarker, endMarker, replacement) {
   const start = contents.indexOf(startMarker);
   const end = contents.indexOf(endMarker);
@@ -275,6 +314,8 @@ export async function updateStatistics() {
     "README.en.md": [],
     "STATISTICS.md": [],
     "STATISTICS.en.md": [],
+    "llms.txt": [],
+    "llms.en.txt": [],
   };
   if (publicChanged) {
     replacements["README.md"].push([BLOCK_START, BLOCK_END, renderPublicBlock(counts, changedOn, "ru-RU")]);
@@ -294,6 +335,12 @@ export async function updateStatistics() {
     ]);
     replacements["STATISTICS.en.md"].push([
       PRODUCT_BLOCK_START, PRODUCT_BLOCK_END, renderProductBlock(productStatistics, "en-US"),
+    ]);
+    replacements["llms.txt"].push([
+      LLMS_BLOCK_START, LLMS_BLOCK_END, renderLlmsProductBlock(productStatistics, "ru-RU"),
+    ]);
+    replacements["llms.en.txt"].push([
+      LLMS_BLOCK_START, LLMS_BLOCK_END, renderLlmsProductBlock(productStatistics, "en-US"),
     ]);
   }
 

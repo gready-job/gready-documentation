@@ -3,17 +3,17 @@
 ## Production aggregates
 
 <!-- BEGIN AUTO-UPDATED PRODUCT COUNTS -->
-- Latest Production snapshot: **Dec 15, 2026, 4:17 PM MSK**
-- Active vacancies, total: **107,629**
-- Open-catalog vacancies: **66,690**
+- Latest Production snapshot: **Dec 15, 2026, 5:07 PM MSK**
+- Active vacancies, total: **107,690**
+- Open-catalog vacancies: **66,751**
 - Prime vacancies: **40,939**
-- Distinct company labels: **16,323**
+- Distinct company labels: **16,358**
 - Source labels with active vacancies: **184**
 <!-- END AUTO-UPDATED PRODUCT COUNTS -->
 
 The counts include approved, active listings and exclude demos. The open/Prime split follows the catalog’s current visibility rules.
 
-Company labels are not normalized legal entities; aliases are not merged. The source count means only that a label has active listings. Source names are not published.
+Company labels are distinct stored text labels; spelling variants and aliases are not merged, so the value is not a normalized company count. Source labels count distinct non-empty labels associated with active vacancies; they are not a normalized count of source organizations. Source names are not published.
 
 ## Public metrics updated daily
 
@@ -21,9 +21,9 @@ Open-catalog and sitemap counts update separately from the full Production snaps
 
 <!-- BEGIN AUTO-UPDATED PUBLIC COUNTS -->
 - Last statistics change: **2026-12-15**
-- Active open-catalog vacancies from the public API: **66,690**
-- Vacancy pages in the public sitemap: **66,690**
-- Company pages in the public sitemap: **15,697**
+- Active open-catalog vacancies from the public API: **66,751**
+- Vacancy pages in the public sitemap: **66,751**
+- Company pages in the public sitemap: **15,734**
 - Other URLs in the public sitemap: **76**
 <!-- END AUTO-UPDATED PUBLIC COUNTS -->
 

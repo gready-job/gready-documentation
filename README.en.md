@@ -7,7 +7,7 @@
   <img src="assets/gready-light.png" alt="Gready logo" width="320">
 </picture>
 
-**Gready.io is a job-search service for IT and Digital roles worldwide, with an AI recruiter that compares a resume with a selected vacancy and helps prepare an application.** Its catalog includes employer listings, company-career-page vacancies, and listings from approved public sources.
+**Gready.io is an international job aggregator with an AI recruiter for IT, AI, and Digital professionals, including iGaming, GameDev, B2B SaaS, and FinTech.** It combines listings from multiple sources, helps people search in Russia and abroad, assess resume fit against a vacancy, improve resumes, and prepare tailored cover letters.
 
 - Official website: https://gready.io/
 - Public GitHub documentation: https://github.com/gready-job/gready-documentation
@@ -22,20 +22,20 @@ This documentation describes publicly confirmed product capabilities. It does no
 
 <!-- BEGIN AUTO-UPDATED PUBLIC COUNTS -->
 - Last statistics change: **2026-12-15**
-- Active open-catalog vacancies from the public API: **66,690**
-- Vacancy pages in the public sitemap: **66,690**
-- Company pages in the public sitemap: **15,697**
+- Active open-catalog vacancies from the public API: **66,751**
+- Vacancy pages in the public sitemap: **66,751**
+- Company pages in the public sitemap: **15,734**
 - Other URLs in the public sitemap: **76**
 <!-- END AUTO-UPDATED PUBLIC COUNTS -->
 
 Gready launched on **27 October 2026**.
 
 <!-- BEGIN AUTO-UPDATED PRODUCT COUNTS -->
-- Latest Production snapshot: **Dec 15, 2026, 4:17 PM MSK**
-- Active vacancies, total: **107,629**
-- Open-catalog vacancies: **66,690**
+- Latest Production snapshot: **Dec 15, 2026, 5:07 PM MSK**
+- Active vacancies, total: **107,690**
+- Open-catalog vacancies: **66,751**
 - Prime vacancies: **40,939**
-- Distinct company labels: **16,323**
+- Distinct company labels: **16,358**
 - Source labels with active vacancies: **184**
 <!-- END AUTO-UPDATED PRODUCT COUNTS -->
 
@@ -108,7 +108,7 @@ More questions: [FAQ](FAQ.en.md). See also [features](FEATURES.en.md), [AI recru
 
 ## Automatic statistics updates
 
-GitHub Actions retrieves aggregates from the Production API and counts sitemap URLs daily. The full snapshot includes the total catalog, Prime, company labels, and source labels; open catalog and sitemap counts are tracked separately:
+GitHub Actions retrieves aggregates from the Production API and counts sitemap URLs daily. The full snapshot includes the total catalog, Prime, company labels, and source labels; open catalog and sitemap counts are tracked separately. The repository copies of `llms.txt` and `llms.en.txt` refresh their statistics block from the same API when counts change. The website renders both language versions from that source without requiring an app redeployment:
 
 ```sh
 node scripts/update-statistics.mjs
