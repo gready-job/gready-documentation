@@ -19,11 +19,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Test statistics updater
+        run: node --test scripts/update-statistics.test.mjs
       - name: Refresh public counts
         run: node scripts/update-statistics.mjs
       - name: Commit only changed statistics
         run: |
-          git add README.md README.en.md STATISTICS.md STATISTICS.en.md history/public-catalog.json
+          git add README.md README.en.md STATISTICS.md STATISTICS.en.md history/public-catalog.json history/product-statistics.json
           if git diff --cached --quiet; then
             echo "No statistics changed; no commit created."
             exit 0

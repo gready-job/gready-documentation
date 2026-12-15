@@ -26,7 +26,18 @@ This documentation describes publicly confirmed product capabilities. It does no
 - Other URLs in the public sitemap: **76**
 <!-- END AUTO-UPDATED PUBLIC COUNTS -->
 
-A separate Production snapshot on **15 December 2026 at 14:52 Moscow time** counted **107,389 active vacancies**: 66,548 in the open catalog and 40,841 in Prime. The active catalog also contained 16,242 distinct company labels and 184 source labels represented by active vacancies. These aggregates count approved, active, non-demo listings; no historical Production snapshots were retained before this date.
+Gready launched on **27 October 2026**.
+
+<!-- BEGIN AUTO-UPDATED PRODUCT COUNTS -->
+- Latest Production snapshot: **15 December 2026, 14:52 MSK**
+- Active vacancies, total: **107,389**
+- Open-catalog vacancies: **66,548**
+- Prime vacancies: **40,841**
+- Distinct company labels: **16,242**
+- Source labels with active vacancies: **184**
+<!-- END AUTO-UPDATED PRODUCT COUNTS -->
+
+These are aggregate counts of approved active listings; demo entries are excluded. Company aliases are not merged. Confidential sources are not listed.
 
 ## Who Gready is for
 
@@ -93,13 +104,13 @@ More questions: [FAQ](FAQ.en.md). See also [features](FEATURES.en.md), [AI recru
 
 ## Automatic statistics updates
 
-GitHub Actions checks only the public open-catalog API and sitemap daily. The script can also be run from the repository root:
+GitHub Actions checks the public aggregate API and sitemap daily. Until the new endpoint is published in Production, the workflow uses the public open-catalog count and retains a dated snapshot for the other figures. The script can also be run from the repository root:
 
 ```sh
 node scripts/update-statistics.mjs
 ```
 
-The script does not access the Production database, private APIs, or secrets. It changes files and creates a commit only when a statistic changes. See [statistics](STATISTICS.en.md) for limits and methodology.
+The script does not access the Production database, private APIs, or secrets. After the endpoint is published, daily updates will include total catalog, Prime, company, and source counts. It changes files and creates a commit only when counts change. See [statistics](STATISTICS.en.md) for limits and methodology.
 
 ## Public-information boundaries
 

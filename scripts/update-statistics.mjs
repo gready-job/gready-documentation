@@ -2,22 +2,61 @@
 
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const ORIGIN = "https://gready.io";
 const TIMEOUT_MS = 15_000;
 const BLOCK_START = "<!-- BEGIN AUTO-UPDATED PUBLIC COUNTS -->";
 const BLOCK_END = "<!-- END AUTO-UPDATED PUBLIC COUNTS -->";
+const PRODUCT_BLOCK_START = "<!-- BEGIN AUTO-UPDATED PRODUCT COUNTS -->";
+const PRODUCT_BLOCK_END = "<!-- END AUTO-UPDATED PRODUCT COUNTS -->";
 
-async function fetchText(url) {
+async function fetchResponse(url, accept = "application/json, application/xml, text/xml") {
   if (url.protocol !== "https:" || url.origin !== ORIGIN) {
     throw new Error("Statistics request is outside the approved public Gready origin.");
   }
-  const response = await fetch(url, {
-    headers: { Accept: "application/json, application/xml, text/xml" },
+  return fetch(url, {
+    headers: { Accept: accept },
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
+}
+
+async function fetchText(url) {
+  const response = await fetchResponse(url);
   if (!response.ok) throw new Error(`Public statistics request failed with HTTP ${response.status}.`);
   return response.text();
+}
+
+async function fetchPublicStatistics() {
+  const response = await fetchResponse(new URL("/api/public-statistics", ORIGIN), "application/json");
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`Public aggregate endpoint failed with HTTP ${response.status}.`);
+
+  let payload;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new Error("The public aggregate endpoint did not return valid JSON.");
+  }
+  const numericFields = [
+    "activeVacancies",
+    "openCatalogVacancies",
+    "primeVacancies",
+    "companyLabels",
+    "activeSourceLabels",
+  ];
+  if (
+    typeof payload?.asOf !== "string" ||
+    !Number.isFinite(Date.parse(payload.asOf)) ||
+    numericFields.some((field) => !Number.isSafeInteger(payload[field]) || payload[field] < 0) ||
+    payload.activeVacancies !== payload.openCatalogVacancies + payload.primeVacancies
+  ) {
+    throw new Error("The public aggregate endpoint returned an unexpected response shape.");
+  }
+  return Object.fromEntries([
+    ["asOf", payload.asOf],
+    ...numericFields.map((field) => [field, payload[field]]),
+  ]);
 }
 
 async function fetchPublicCatalogTotal() {
@@ -52,7 +91,7 @@ async function fetchSitemap(path) {
   return fetchText(new URL(path, ORIGIN));
 }
 
-function sameMetrics(left, right) {
+function samePublicMetrics(left, right) {
   return left &&
     left.openCatalog === right.openCatalog &&
     left.vacancyUrls === right.vacancyUrls &&
@@ -60,11 +99,20 @@ function sameMetrics(left, right) {
     left.otherUrls === right.otherUrls;
 }
 
+function sameProductMetrics(left, right) {
+  return left &&
+    left.activeVacancies === right.activeVacancies &&
+    left.openCatalogVacancies === right.openCatalogVacancies &&
+    left.primeVacancies === right.primeVacancies &&
+    left.companyLabels === right.companyLabels &&
+    left.activeSourceLabels === right.activeSourceLabels;
+}
+
 function grouped(value, locale) {
   return new Intl.NumberFormat(locale).format(value).replace(/[\u00a0\u202f]/gu, " ");
 }
 
-function renderBlock(counts, date, locale) {
+function renderPublicBlock(counts, date, locale) {
   const number = (value) => grouped(value, locale);
   if (locale === "ru-RU") {
     return [
@@ -88,20 +136,63 @@ function renderBlock(counts, date, locale) {
   ].join("\n");
 }
 
-async function prepareBlockUpdate(filename, replacement) {
-  const path = resolve(import.meta.dirname, "..", filename);
-  const contents = await readFile(path, "utf8");
-  const start = contents.indexOf(BLOCK_START);
-  const end = contents.indexOf(BLOCK_END);
-  if (start < 0 || end <= start || contents.indexOf(BLOCK_START, start + 1) >= 0) {
+function renderProductBlock(counts, locale) {
+  const number = (value) => grouped(value, locale);
+  const timestamp = new Intl.DateTimeFormat(locale, {
+    timeZone: "Europe/Moscow",
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(new Date(counts.asOf));
+  if (locale === "ru-RU") {
+    return [
+      PRODUCT_BLOCK_START,
+      `- Последний снимок Production: **${timestamp} MSK**`,
+      `- Активные вакансии всего: **${number(counts.activeVacancies)}**`,
+      `- Вакансии открытого каталога: **${number(counts.openCatalogVacancies)}**`,
+      `- Вакансии Прайма: **${number(counts.primeVacancies)}**`,
+      `- Разные названия компаний: **${number(counts.companyLabels)}**`,
+      `- Метки источников с активными вакансиями: **${number(counts.activeSourceLabels)}**`,
+      PRODUCT_BLOCK_END,
+    ].join("\n");
+  }
+  return [
+    PRODUCT_BLOCK_START,
+    `- Latest Production snapshot: **${timestamp} MSK**`,
+    `- Active vacancies, total: **${number(counts.activeVacancies)}**`,
+    `- Open-catalog vacancies: **${number(counts.openCatalogVacancies)}**`,
+    `- Prime vacancies: **${number(counts.primeVacancies)}**`,
+    `- Distinct company labels: **${number(counts.companyLabels)}**`,
+    `- Source labels with active vacancies: **${number(counts.activeSourceLabels)}**`,
+    PRODUCT_BLOCK_END,
+  ].join("\n");
+}
+
+function replaceBlock(contents, filename, startMarker, endMarker, replacement) {
+  const start = contents.indexOf(startMarker);
+  const end = contents.indexOf(endMarker);
+  if (start < 0 || end <= start || contents.indexOf(startMarker, start + 1) >= 0) {
     throw new Error(`Statistics markers are missing or duplicated in ${filename}.`);
   }
-  const updated = `${contents.slice(0, start)}${replacement}${contents.slice(end + BLOCK_END.length)}`;
+  return `${contents.slice(0, start)}${replacement}${contents.slice(end + endMarker.length)}`;
+}
+
+async function prepareFileUpdate(filename, replacements) {
+  const path = resolve(import.meta.dirname, "..", filename);
+  let updated = await readFile(path, "utf8");
+  for (const [startMarker, endMarker, replacement] of replacements) {
+    updated = replaceBlock(updated, filename, startMarker, endMarker, replacement);
+  }
   return { path, updated };
 }
 
-async function main() {
-  const openCatalog = await fetchPublicCatalogTotal();
+export async function updateStatistics() {
+  const productStatistics = await fetchPublicStatistics();
+  const openCatalog = productStatistics
+    ? productStatistics.openCatalogVacancies
+    : await fetchPublicCatalogTotal();
+  if (!productStatistics) {
+    console.log("Public aggregate endpoint is not deployed yet; retaining the last product snapshot.");
+  }
   const index = await fetchSitemap("/sitemap.xml");
   const sitemapUrls = locations(index).map((value) => new URL(value));
   if (!sitemapUrls.length) throw new Error("The public sitemap index contains no child sitemaps.");
@@ -131,35 +222,74 @@ async function main() {
   }
 
   const historyPath = resolve(import.meta.dirname, "..", "history", "public-catalog.json");
-  const history = JSON.parse(await readFile(historyPath, "utf8"));
-  if (!Array.isArray(history) || history.some((entry) => !entry || typeof entry !== "object")) {
+  const productHistoryPath = resolve(import.meta.dirname, "..", "history", "product-statistics.json");
+  const [history, productHistory] = await Promise.all([
+    readFile(historyPath, "utf8").then(JSON.parse),
+    readFile(productHistoryPath, "utf8").then(JSON.parse),
+  ]);
+  if (
+    !Array.isArray(history) ||
+    history.some((entry) => !entry || typeof entry !== "object") ||
+    !Array.isArray(productHistory) ||
+    productHistory.some((entry) => !entry || typeof entry !== "object")
+  ) {
     throw new Error("The public statistics history has an invalid format.");
   }
-  const previous = history.at(-1);
-  if (sameMetrics(previous, counts)) {
+  const publicChanged = !samePublicMetrics(history.at(-1), counts);
+  const productChanged = productStatistics !== null &&
+    !sameProductMetrics(productHistory.at(-1), productStatistics);
+  if (!publicChanged && !productChanged) {
     console.log("Public statistics are unchanged; no files were modified.");
     return;
   }
 
   const changedOn = new Date().toISOString().slice(0, 10);
-  const snapshot = { changedOn, ...counts };
-  const updates = await Promise.all([
-    prepareBlockUpdate("README.md", renderBlock(counts, changedOn, "ru-RU")),
-    prepareBlockUpdate("STATISTICS.md", renderBlock(counts, changedOn, "ru-RU")),
-    prepareBlockUpdate("README.en.md", renderBlock(counts, changedOn, "en-US")),
-    prepareBlockUpdate("STATISTICS.en.md", renderBlock(counts, changedOn, "en-US")),
-  ]);
-  history.push(snapshot);
-  await writeFile(historyPath, `${JSON.stringify(history, null, 2)}\n`, "utf8");
-  await Promise.all(updates.map(({ path, updated }) => writeFile(path, updated, "utf8")));
+  if (publicChanged) history.push({ changedOn, ...counts });
+  if (productChanged) productHistory.push({ ...productStatistics, recordedOn: changedOn });
 
-  console.log(
-    `Public statistics changed on ${changedOn}: ${openCatalog} open vacancies, ` +
-    `${counts.vacancyUrls} vacancy URLs, ${counts.companyUrls} company URLs, ${counts.otherUrls} other URLs.`,
-  );
+  const replacements = {
+    "README.md": [],
+    "README.en.md": [],
+    "STATISTICS.md": [],
+    "STATISTICS.en.md": [],
+  };
+  if (publicChanged) {
+    replacements["README.md"].push([BLOCK_START, BLOCK_END, renderPublicBlock(counts, changedOn, "ru-RU")]);
+    replacements["STATISTICS.md"].push([BLOCK_START, BLOCK_END, renderPublicBlock(counts, changedOn, "ru-RU")]);
+    replacements["README.en.md"].push([BLOCK_START, BLOCK_END, renderPublicBlock(counts, changedOn, "en-US")]);
+    replacements["STATISTICS.en.md"].push([BLOCK_START, BLOCK_END, renderPublicBlock(counts, changedOn, "en-US")]);
+  }
+  if (productChanged) {
+    replacements["README.md"].push([
+      PRODUCT_BLOCK_START, PRODUCT_BLOCK_END, renderProductBlock(productStatistics, "ru-RU"),
+    ]);
+    replacements["STATISTICS.md"].push([
+      PRODUCT_BLOCK_START, PRODUCT_BLOCK_END, renderProductBlock(productStatistics, "ru-RU"),
+    ]);
+    replacements["README.en.md"].push([
+      PRODUCT_BLOCK_START, PRODUCT_BLOCK_END, renderProductBlock(productStatistics, "en-US"),
+    ]);
+    replacements["STATISTICS.en.md"].push([
+      PRODUCT_BLOCK_START, PRODUCT_BLOCK_END, renderProductBlock(productStatistics, "en-US"),
+    ]);
+  }
+
+  const files = Object.entries(replacements).filter(([, entries]) => entries.length > 0);
+  const updates = await Promise.all(files.map(([filename, entries]) => prepareFileUpdate(filename, entries)));
+  const writes = updates.map(({ path, updated }) => writeFile(path, updated, "utf8"));
+  if (publicChanged) writes.push(writeFile(historyPath, `${JSON.stringify(history, null, 2)}\n`, "utf8"));
+  if (productChanged) writes.push(writeFile(productHistoryPath, `${JSON.stringify(productHistory, null, 2)}\n`, "utf8"));
+  await Promise.all(writes);
+
+  console.log(`Public statistics changed on ${changedOn}: ${JSON.stringify(counts)}.`);
+  if (productChanged) {
+    console.log(`Product aggregates changed: ${JSON.stringify(productStatistics)}.`);
+  }
 }
 
-main().catch((error) => {
-  console.error(error instanceof Error ? error.message : "Public statistics update failed.");
-  process.exitCode = 1;
-});
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  updateStatistics().catch((error) => {
+    console.error(error instanceof Error ? error.message : "Public statistics update failed.");
+    process.exitCode = 1;
+  });
+}
