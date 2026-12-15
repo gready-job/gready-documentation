@@ -39,8 +39,8 @@ The posting date can come from the original site and may not match the date a li
 
 ## Verifiable sources
 
-- [Public aggregate API](https://gready.io/api/public-statistics) — after the endpoint is published, it returns counts only, without vacancy rows or company/source names.
-- [Public open-catalog API](https://gready.io/api/jobs?limit=1) — fallback source until the aggregate endpoint is published.
+- [Public aggregate API](https://gready.io/api/public-statistics) — published in Production; returns counts only, without vacancy rows or company/source names.
+- [Public open-catalog API](https://gready.io/api/jobs?limit=1) — fallback count if the aggregate endpoint has not been published and returns 404.
 - [Sitemap index](https://gready.io/sitemap.xml) and child sitemaps — indexable URL counts.
 - Production system metrics — a read-only aggregate count using the published catalog’s rules; the private query and database access are not included in the public repository.
 
@@ -48,12 +48,12 @@ The posting date can come from the original site and may not match the date a li
 
 The `.github/workflows/update-public-statistics.yml` workflow runs daily at **06:17 Moscow time** and supports manual runs. The script:
 
-1. Requests the aggregate endpoint. Until it is published in Production, it uses `GET /api/jobs?limit=1` and retains the last complete Production snapshot.
+1. Requests the aggregate endpoint. Only when it returns 404 does it use `GET /api/jobs?limit=1`, retaining the last complete Production snapshot.
 2. Counts public sitemap entries after validating HTTPS, host, and child-sitemap paths.
 3. Updates the relevant blocks and history only when numbers change.
 4. Creates a commit only when files change.
 
-The workflow does not connect to the Production database or use candidate data, private APIs, or Replit secrets. To push changed files, GitHub Actions uses its automatically issued, short-lived `GITHUB_TOKEN` with only `contents: write`; it is not stored in the repository or sent to Gready.io. After the aggregate endpoint is published, one public response will supply open, Prime, company, and source-label counts.
+The workflow was manually run successfully after the API was published; a repeat run confirmed that it does not create an unnecessary commit when counts are unchanged. It does not connect to the Production database or use candidate data, private APIs, or Replit secrets. To push changed files, GitHub Actions uses its automatically issued, short-lived `GITHUB_TOKEN` with only `contents: write`; it is not stored in the repository or sent to Gready.io.
 
 To run locally:
 

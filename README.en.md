@@ -108,13 +108,13 @@ More questions: [FAQ](FAQ.en.md). See also [features](FEATURES.en.md), [AI recru
 
 ## Automatic statistics updates
 
-GitHub Actions checks the public aggregate API and sitemap daily. Until the new endpoint is published in Production, the workflow uses the public open-catalog count and retains a dated snapshot for the other figures. The script can also be run from the repository root:
+GitHub Actions retrieves aggregates from the Production API and counts sitemap URLs daily. The full snapshot includes the total catalog, Prime, company labels, and source labels; open catalog and sitemap counts are tracked separately:
 
 ```sh
 node scripts/update-statistics.mjs
 ```
 
-The script does not access the Production database, private APIs, or secrets. After the endpoint is published, daily updates will include total catalog, Prime, company, and source counts. It changes files and creates a commit only when counts change. See [statistics](STATISTICS.en.md) for limits and methodology.
+The script does not access the Production database, private APIs, or secrets. The legacy catalog endpoint is only a fallback if the aggregate API has not been published and returns 404. Files and commits are created only when counts change. See [statistics](STATISTICS.en.md) for limits and methodology.
 
 ## Public-information boundaries
 

@@ -1,9 +1,11 @@
-# Gready.io — IT and Digital job search
+# Gready.io
 
 > Gready.io is a job-search service for IT and Digital roles in Russia and other countries. Its AI recruiter compares a resume with a selected vacancy and helps prepare application materials.
 
 English version: https://gready.io/llms.en.txt  
 Русская версия: https://gready.io/llms.txt
+
+The official Gready website is primarily in Russian; English product documentation is available in the links below.
 
 ## About Gready
 
@@ -27,6 +29,7 @@ English version: https://gready.io/llms.en.txt
 
 ## Accuracy and limitations
 
+- Product facts and prices were checked on 15 December 2026; confirm current terms on the official pages.
 - Employers and original sources can change or close listings. Review the full vacancy before applying.
 - Gready is not the employer for imported listings and does not submit external applications on a candidate’s behalf.
 - Vacancy totals and other metrics change. Current aggregate statistics and counting methods are maintained in the public statistics document; sitemap page counts are not the same as active vacancy counts.
