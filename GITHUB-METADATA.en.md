@@ -1,3 +1,10 @@
+---
+title: "Gready GitHub metadata"
+description: "Official links, description, and topics for the public Gready.io documentation repository."
+lang: en
+permalink: /en/repository/
+translation: /repository/
+---
 # GitHub metadata
 
 ## Suggested repository description

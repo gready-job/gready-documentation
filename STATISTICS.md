@@ -1,3 +1,10 @@
+---
+title: "Статистика Gready и методика"
+description: "Актуальные публичные агрегаты Gready.io, определения счётчиков и ограничения методики подсчёта."
+lang: ru
+permalink: /statistics/
+translation: /en/statistics/
+---
 # Публичная статистика Gready.io
 
 ## Агрегаты Production
@@ -33,7 +40,7 @@ Sitemap считает индексируемые URL. Это отдельная
 
 Подтверждённая дата запуска Gready: **27 октября 2026 года** (указана владельцем продукта).
 
-Исторических ежедневных снимков Production до **15 декабря 2026 года** нет. [`history/public-catalog.json`](history/public-catalog.json) хранит изменения открытых показателей и sitemap; [`history/product-statistics.json`](history/product-statistics.json) — снимки общего каталога, Прайма, компаний и меток источников. GitHub Actions добавляет запись только при изменении соответствующих чисел.
+Исторических ежедневных снимков Production до **15 декабря 2026 года** нет. [`history/public-catalog.json`](https://raw.githubusercontent.com/gready-job/gready-documentation/main/history/public-catalog.json) хранит изменения открытых показателей и sitemap; [`history/product-statistics.json`](https://raw.githubusercontent.com/gready-job/gready-documentation/main/history/product-statistics.json) — снимки общего каталога, Прайма, компаний и меток источников. GitHub Actions добавляет запись только при изменении соответствующих чисел.
 
 Дата публикации объявления может быть получена от исходного сайта и не обязательно совпадает с датой добавления в Gready. Поэтому число вакансий с датой публикации за период нельзя называть приростом каталога. Чистый исторический прирост Production нельзя восстановить без снимков или отдельного подтверждённого журнала изменений.
 

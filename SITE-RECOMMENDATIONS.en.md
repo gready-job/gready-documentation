@@ -1,3 +1,10 @@
+---
+title: "Gready website recommendations"
+description: "Verified recommendations for accessibility, search visibility, and publishing Gready.io public documentation."
+lang: en
+permalink: /en/site-recommendations/
+translation: /site-recommendations/
+---
 # Gready.io GEO navigation status
 
 Checked on 15 December 2026. This note records the Production state and changes prepared for the next website publish.

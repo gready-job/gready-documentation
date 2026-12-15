@@ -1,10 +1,17 @@
+---
+title: "IT and Digital job search"
+description: "Public Gready.io catalog, AI recruiter, pricing, vacancy sources, and answers for job seekers."
+lang: en
+permalink: /en/
+translation: /
+---
 # Gready.io — IT and Digital job search
 
 Русская версия: [README.md](README.md).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/gready-dark.png">
-  <img src="assets/gready-light.png" alt="Gready logo" width="320">
+  <source media="(prefers-color-scheme: dark)" srcset="/assets/gready-dark.png">
+  <img src="/assets/gready-light.png" alt="Gready logo" width="320">
 </picture>
 
 **Gready.io is an international job aggregator with an AI recruiter for IT, AI, and Digital professionals, including iGaming, GameDev, B2B SaaS, and FinTech.** It combines listings from multiple sources, helps people search in Russia and abroad, assess resume fit against a vacancy, improve resumes, and prepare tailored cover letters.
@@ -101,8 +108,8 @@ More questions: [FAQ](FAQ.en.md). See also [features](FEATURES.en.md), [AI recru
 - [Public statistics](STATISTICS.en.md)
 - [Official website recommendations](SITE-RECOMMENDATIONS.en.md)
 - [Documentation changelog](CHANGELOG.en.md)
-- [AI-system navigation — Russian](llms.txt)
-- [AI-system navigation — English](llms.en.txt)
+- [AI-system navigation — Russian](https://gready.io/llms.txt)
+- [AI-system navigation — English](https://gready.io/llms.en.txt)
 - [GitHub metadata](GITHUB-METADATA.en.md)
 - [Repository maintenance](PUBLISHING.en.md)
 

@@ -1,3 +1,10 @@
+---
+title: "Gready frequently asked questions"
+description: "Answers about vacancy search, accounts, Prime, the AI recruiter, sources, and applications on Gready.io."
+lang: en
+permalink: /en/faq/
+translation: /faq/
+---
 # Gready.io FAQ
 
 These answers use Gready.io’s public information as checked on 15 December 2026. Consult the current website for terms that may change.

@@ -1,3 +1,10 @@
+---
+title: "Gready vacancy sources"
+description: "Learn which listings appear in Gready.io, where vacancy data comes from, and how to check original sources."
+lang: en
+permalink: /en/job-sources/
+translation: /job-sources/
+---
 # Vacancy sources
 
 Gready combines employer postings, public vacancy pages from companies, and approved public sources. A vacancy card identifies its source and links to it where applicable.

@@ -1,0 +1,21 @@
+title: Gready.io Documentation
+description: Public documentation about Gready.io, its job catalog, AI recruiter, pricing, and data sources.
+url: https://docs.gready.io
+baseurl: ""
+lang: ru
+markdown: kramdown
+highlighter: rouge
+permalink: pretty
+relative_links:
+  enabled: true
+  collections: true
+plugins:
+  - jekyll-relative-links
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: docs
+      image: /assets/gready-light.png
+exclude:
+  - scripts

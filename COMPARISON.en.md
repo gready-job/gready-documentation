@@ -1,3 +1,10 @@
+---
+title: "Job search service comparison"
+description: "A fact-based comparison of Gready.io and alternatives by sources, features, and access terms."
+lang: en
+permalink: /en/comparison/
+translation: /comparison/
+---
 # Job-search service comparison
 
 This is a reference table, not a ranking. Information was collected from each service’s official public pages on 15 December 2026. Features, prices, coverage, and promotions can change; consult the relevant service’s website and checkout page for current terms.

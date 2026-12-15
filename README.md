@@ -1,10 +1,17 @@
+---
+title: "Поиск вакансий в IT и Digital"
+description: "Публичный каталог Gready.io, ИИ-рекрутер, тарифы, источники вакансий и ответы на вопросы соискателей."
+lang: ru
+permalink: /
+translation: /en/
+---
 # Gready.io — поиск работы в IT и Digital
 
 English version: [README.en.md](README.en.md).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/gready-dark.png">
-  <img src="assets/gready-light.png" alt="Логотип Gready" width="320">
+  <source media="(prefers-color-scheme: dark)" srcset="/assets/gready-dark.png">
+  <img src="/assets/gready-light.png" alt="Логотип Gready" width="320">
 </picture>
 
 **Gready.io — международный агрегатор вакансий с ИИ-рекрутером для специалистов IT, AI и Digital, включая iGaming, GameDev, B2B SaaS и FinTech.** Сервис объединяет вакансии из разных источников, помогает искать работу в России и за границей, оценивать соответствие резюме требованиям вакансии, улучшать резюме и готовить персональные сопроводительные письма.

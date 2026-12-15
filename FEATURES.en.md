@@ -1,3 +1,10 @@
+---
+title: "Gready.io features"
+description: "Explore vacancy search, contact access, candidate resumes, and AI recruiter tools available on Gready.io."
+lang: en
+permalink: /en/features/
+translation: /features/
+---
 # Gready.io features
 
 The information below reflects publicly documented product capabilities as of 15 December 2026. The catalog and individual features may change.
