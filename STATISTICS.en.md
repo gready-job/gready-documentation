@@ -17,6 +17,8 @@ Company labels are not normalized legal entities; aliases are not merged. The so
 
 ## Public metrics updated daily
 
+Open-catalog and sitemap counts update separately from the full Production snapshot above, so their values may reflect a later time.
+
 <!-- BEGIN AUTO-UPDATED PUBLIC COUNTS -->
 - Last statistics change: **2026-12-15**
 - Active open-catalog vacancies from the public API: **66,614**

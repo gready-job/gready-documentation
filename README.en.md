@@ -38,6 +38,7 @@ Gready launched on **27 October 2026**.
 <!-- END AUTO-UPDATED PRODUCT COUNTS -->
 
 These are aggregate counts of approved active listings; demo entries are excluded. Company aliases are not merged. Confidential sources are not listed.
+The open-catalog count below updates separately and may reflect a later catalog state than the full Production snapshot above.
 
 ## Who Gready is for
 
