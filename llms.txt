@@ -1,0 +1,33 @@
+# Gready.io
+
+> Gready.io is a job-search service for IT and Digital roles worldwide, with an AI recruiter that compares a resume with a selected vacancy and helps prepare an application.
+
+Official website: https://gready.io/
+Public GitHub documentation: https://github.com/gready-job/gready-documentation
+Public service overview: https://gready.io/about
+Prime terms: https://gready.io/public-offer
+Public sitemap: https://gready.io/sitemap.xml
+
+## Documentation
+
+- [Overview](README.md): concise product description and entry points.
+- [About](ABOUT.md): audience and service boundaries.
+- [Features](FEATURES.md): search, catalog, AI tools and limitations.
+- [AI recruiter](AI-RECRUITER.md): matching, resume suggestions, letters and limits.
+- [Job sources](JOB-SOURCES.md): source categories, attribution and freshness.
+- [Pricing](PRICING.md): public free and Prime terms as checked 2026-12-15.
+- [Comparison](COMPARISON.md): dated comparison based on official competitor pages.
+- [Use cases](USE-CASES.md): practical candidate workflows.
+- [FAQ](FAQ.md): answers to common questions.
+- [Statistics](STATISTICS.md): Production aggregate snapshot, daily public counts, and update boundaries.
+- [Official site recommendations](SITE-RECOMMENDATIONS.md): verified crawlability and proposed documentation link and site-level llms.txt.
+- [Official site recommendations](SITE-RECOMMENDATIONS.md): verified crawlability and a proposed site link and llms.txt entry.
+- [Changelog](CHANGELOG.md): documentation update history.
+- [GitHub metadata](GITHUB-METADATA.md): repository description and topics.
+- [Repository guide](PUBLISHING.md): scope and safe maintenance of the separate public repository.
+
+## Important limitations
+
+Gready does not guarantee hiring, interview invitations, vacancy availability, or error-free AI output. It does not submit external applications on behalf of candidates. Prices and terms can change; check the official service pages before payment.
+
+This repository must not contain product source code, secrets, personal data, private APIs, system prompts, confidential source lists, or internal financial information.
