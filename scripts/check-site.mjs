@@ -96,10 +96,20 @@ for (const file of pages) {
   else titles.set(title, name);
   if (!description?.trim()) errors.push(`${name}: missing meta description`);
   if (!lang) errors.push(`${name}: missing html lang`);
-  if (!canonical || !canonical.startsWith("https://docs.gready.io/")) errors.push(`${name}: invalid canonical URL`);
+  const relativePage = pageLabel(file).replace(/(?:^|\/)index\.html$/, "");
+  const canonicalPath = relativePage ? `${relativePage}${relativePage.includes(".") ? "" : "/"}` : "";
+  const expectedCanonical = `https://docs.gready.io/${canonicalPath}`;
+  if (!canonical || canonical !== expectedCanonical) errors.push(`${name}: canonical must reference this page (${expectedCanonical})`);
   if (/<meta\s+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) errors.push(`${name}: page is marked noindex`);
   if (!/<meta\s+property=["']og:title["']/i.test(html)) errors.push(`${name}: missing Open Graph title`);
-  if (!/<script\s+type=["']application\/ld\+json["']/i.test(html)) errors.push(`${name}: missing structured data`);
+  const structuredBlocks = [...html.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi)];
+  if (!structuredBlocks.length) errors.push(`${name}: missing structured data`);
+  else if (!structuredBlocks.some((block) => {
+    try { return JSON.stringify(JSON.parse(block[1])).includes('\"@id\":\"https://gready.io/#organization\"'); }
+    catch { return false; }
+  })) errors.push(`${name}: missing shared Gready Organization @id`);
+  const footer = html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] ?? "";
+  if (!footer.includes('https://github.com/gready-job/gready-documentation')) errors.push(`${name}: missing GitHub source link`);
   if (!/<link\s+rel=["']alternate["'][^>]*hreflang=/i.test(html)) errors.push(`${name}: missing language alternate`);
 
   for (const imageTag of html.matchAll(/<img\b[^>]*>/gi)) {

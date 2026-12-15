@@ -86,6 +86,12 @@ Base URL: https://gready.io/
 
 ## Публичная документация
 
+- [Официальная база знаний Gready](https://docs.gready.io/): русская и английская версии справочных материалов.
+- [Статистика и методика подсчёта](https://docs.gready.io/statistics/): агрегаты Production и определения показателей.
+- [ИИ-рекрутер](https://docs.gready.io/ai-recruiter/): подтверждённые функции и ограничения.
+- [Тарифы](https://docs.gready.io/pricing/): тарифы, бесплатный доступ и дневные лимиты.
+- [FAQ](https://docs.gready.io/faq/): ответы о каталоге и продукте.
+- [Сравнение сервисов](https://docs.gready.io/comparison/): справочная таблица по публичным данным.
 - [Репозиторий документации](https://github.com/gready-job/gready-documentation): навигация и документы на русском и английском.
 - [О продукте](https://raw.githubusercontent.com/gready-job/gready-documentation/main/ABOUT.md): аудитория, назначение и география.
 - [Возможности Gready](https://raw.githubusercontent.com/gready-job/gready-documentation/main/FEATURES.md): функции каталога и аккаунтов.
@@ -95,6 +101,7 @@ Base URL: https://gready.io/
 
 ## Статистика продукта
 
+- [Публичная статистика и методика](https://docs.gready.io/statistics/): текущие агрегаты и определения.
 - [Агрегаты и методика подсчёта](https://raw.githubusercontent.com/gready-job/gready-documentation/main/STATISTICS.md): статистика Production и определения показателей.
 
 ## Карьерные материалы

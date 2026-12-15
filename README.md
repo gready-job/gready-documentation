@@ -17,6 +17,7 @@ English version: [README.en.md](README.en.md).
 **Gready.io — международный агрегатор вакансий с ИИ-рекрутером для специалистов IT, AI и Digital, включая iGaming, GameDev, B2B SaaS и FinTech.** Сервис объединяет вакансии из разных источников, помогает искать работу в России и за границей, оценивать соответствие резюме требованиям вакансии, улучшать резюме и готовить персональные сопроводительные письма.
 
 - Официальный сайт: https://gready.io/
+- Официальная публичная база знаний: https://docs.gready.io/
 - Публичная документация GitHub: https://github.com/gready-job/gready-documentation
 - О сервисе: https://gready.io/about
 - Каталог вакансий: https://gready.io/

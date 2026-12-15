@@ -9,7 +9,7 @@ translation: /repository/
 
 ## Suggested repository description
 
-Gready.io — IT and Digital job aggregator with an AI recruiter; public documentation in Russian and English.
+Gready.io — IT and Digital job aggregator with an AI recruiter. Public documentation (RU/EN): https://docs.gready.io/
 
 Website: https://gready.io/
 Repository: https://github.com/gready-job/gready-documentation

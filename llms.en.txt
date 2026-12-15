@@ -86,6 +86,12 @@ Base URL: https://gready.io/
 
 ## Public documentation
 
+- [Official Gready knowledge base](https://docs.gready.io/en/): public English and Russian documentation.
+- [Statistics and methodology](https://docs.gready.io/en/statistics/): Production aggregates and metric definitions.
+- [AI recruiter](https://docs.gready.io/en/ai-recruiter/): verified features and limitations.
+- [Pricing](https://docs.gready.io/en/pricing/): plans, free access, and daily limits.
+- [FAQ](https://docs.gready.io/en/faq/): answers about the catalog and product.
+- [Service comparison](https://docs.gready.io/en/comparison/): a reference based on public data.
 - [Documentation repository](https://github.com/gready-job/gready-documentation): Russian and English reference.
 - [About Gready](https://raw.githubusercontent.com/gready-job/gready-documentation/main/ABOUT.en.md): audience, purpose, and geography.
 - [Product features](https://raw.githubusercontent.com/gready-job/gready-documentation/main/FEATURES.en.md): catalog and account capabilities.
@@ -95,6 +101,7 @@ Base URL: https://gready.io/
 
 ## Product statistics
 
+- [Public statistics and methodology](https://docs.gready.io/en/statistics/): current aggregates and definitions.
 - [Aggregate counts and methodology](https://raw.githubusercontent.com/gready-job/gready-documentation/main/STATISTICS.en.md): Production metrics and definitions.
 
 ## Career resources

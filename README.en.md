@@ -17,6 +17,7 @@ translation: /
 **Gready.io is an international job aggregator with an AI recruiter for IT, AI, and Digital professionals, including iGaming, GameDev, B2B SaaS, and FinTech.** It combines listings from multiple sources, helps people search in Russia and abroad, assess resume fit against a vacancy, improve resumes, and prepare tailored cover letters.
 
 - Official website: https://gready.io/
+- Official public knowledge base: https://docs.gready.io/
 - Public GitHub documentation: https://github.com/gready-job/gready-documentation
 - About Gready: https://gready.io/about
 - Vacancy catalog: https://gready.io/

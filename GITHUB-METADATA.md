@@ -9,7 +9,7 @@ translation: /en/repository/
 
 ## Предлагаемое описание репозитория
 
-Gready.io — IT и Digital job aggregator с ИИ-рекрутером; публичная документация на русском и английском.
+Gready.io — международный агрегатор IT и Digital-вакансий с ИИ-рекрутером. Публичная документация (RU/EN): https://docs.gready.io/
 
 Website: https://gready.io/
 Repository: https://github.com/gready-job/gready-documentation

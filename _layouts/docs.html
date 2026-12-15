@@ -57,9 +57,7 @@
         "url": {{ site.url | append: '/' | jsonify }}
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "Gready.io",
-        "url": "https://gready.io/"
+        "@id": "https://gready.io/#organization"
       }
     }
   </script>
@@ -116,7 +114,7 @@
   </div>
   <footer class="docs-footer">
     <span>Gready.io · {% if doc_lang contains "en" %}Public documentation{% else %}Публичная документация{% endif %}</span>
-    <span> · <a href="https://gready.io/">gready.io</a></span>
+    <span> · <a href="https://gready.io/">gready.io</a> · <a href="https://github.com/gready-job/gready-documentation" target="_blank" rel="noopener noreferrer">{% if doc_lang contains "en" %}Markdown source on GitHub{% else %}Исходники Markdown на GitHub{% endif %}</a></span>
   </footer>
 </body>
 </html>
