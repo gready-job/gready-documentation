@@ -1,0 +1,59 @@
+# Gready.io — IT and Digital job search
+
+> Gready.io is a job-search service for IT and Digital roles in Russia and other countries. Its AI recruiter compares a resume with a selected vacancy and helps prepare application materials.
+
+English version: https://gready.io/llms.en.txt  
+Русская версия: https://gready.io/llms.txt
+
+## About Gready
+
+- Gready.io brings employer listings, company career-page vacancies, and approved public-source listings into one searchable catalog.
+- It is designed for IT and Digital job seekers. Roles include software development, QA, DevOps/SRE, data and machine learning, product, design, marketing, sales, and related fields; some listings are in GameDev, iGaming, Web3, SaaS, and FinTech.
+- Search across Russia and other countries, with filters for profession, specialization, country, city, seniority, work arrangement, and employment type.
+- Gready launched on 27 October 2026.
+
+## AI recruiter
+
+- Compares a resume with a selected vacancy and shows supported matches, possible gaps, and requirements for which the resume contains insufficient information.
+- Suggests ways to describe real experience more clearly and prepares short and detailed cover-letter drafts.
+- Available to Prime candidates, with up to 20 match assessments and up to 20 application preparations per candidate per Moscow calendar day.
+- AI output can be wrong. An assessment does not predict an employer’s decision or guarantee an interview or a job.
+
+## Free catalog and Prime
+
+- The open catalog is available without Prime. Without a subscription, first-time access to contacts or restricted source pages is limited to five new vacancies per Moscow calendar day. Previously opened vacancies remain available.
+- Prime unlocks an expanded catalog, AI tools, and unlimited first-time access to new contacts and restricted source pages.
+- As of 15 December 2026, the public offer lists RUB 299 for one month, RUB 690 for three months, and RUB 1,590 for one year. Payment is one-time with no automatic renewal. Confirm current terms in the public offer before paying.
+
+## Accuracy and limitations
+
+- Employers and original sources can change or close listings. Review the full vacancy before applying.
+- Gready is not the employer for imported listings and does not submit external applications on a candidate’s behalf.
+- Vacancy totals and other metrics change. Current aggregate statistics and counting methods are maintained in the public statistics document; sitemap page counts are not the same as active vacancy counts.
+- Gready does not guarantee vacancy availability, interview invitations, or employment.
+
+## Official Gready pages
+
+- Job catalog and search: https://gready.io/
+- About and support: https://gready.io/about
+- Prime: https://gready.io/prime
+- Current terms and pricing: https://gready.io/public-offer
+- Privacy policy: https://gready.io/privacy
+- Terms of service: https://gready.io/terms
+- Jobs in Russia: https://gready.io/countries/russia
+- iGaming jobs: https://gready.io/specializations/igaming
+- SaaS jobs: https://gready.io/specializations/saas
+- Career blog: https://gready.io/blog
+- Sitemap: https://gready.io/sitemap.xml
+
+## Public documentation
+
+- Russian and English documentation: https://github.com/gready-job/gready-documentation
+- About Gready: https://github.com/gready-job/gready-documentation/blob/main/ABOUT.en.md
+- Product features: https://github.com/gready-job/gready-documentation/blob/main/FEATURES.en.md
+- AI recruiter and limitations: https://github.com/gready-job/gready-documentation/blob/main/AI-RECRUITER.en.md
+- Free access and Prime: https://github.com/gready-job/gready-documentation/blob/main/PRICING.en.md
+- Frequently asked questions: https://github.com/gready-job/gready-documentation/blob/main/FAQ.en.md
+- Job sources and freshness: https://github.com/gready-job/gready-documentation/blob/main/JOB-SOURCES.en.md
+- Current statistics and methodology: https://github.com/gready-job/gready-documentation/blob/main/STATISTICS.en.md
+- Русская навигация: https://gready.io/llms.txt

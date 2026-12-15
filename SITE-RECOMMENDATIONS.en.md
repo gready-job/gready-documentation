@@ -1,46 +1,22 @@
-# Recommendations for the official Gready.io website
+# Gready.io GEO navigation status
 
-This note records the public site as checked on 15 December 2026. It recommends changes but does not apply them to Production.
+Checked on 15 December 2026. This note records the Production state and changes prepared for the next website publish.
 
-## What was checked
+## Verified URLs
 
-- `https://gready.io/llms.txt` returns **404**; there is currently no root-level `llms.txt`.
-- `https://gready.io/robots.txt` returns **200**. It allows `/` for `User-agent: *`, excludes `/api/`, and lists `https://gready.io/sitemap.xml`.
-- `https://gready.io/about`, `/prime`, and `/public-offer` return **200 HTML**.
-- `/about` includes the heading “Gready — ИИ-агрегатор IT и Digital-вакансий по всему миру” and a product description in server-rendered HTML. These informational pages are available without signing in.
+- `https://gready.io/llms.txt` returns **200** with `Content-Type: text/plain; charset=utf-8`. Its expanded Russian version is prepared in the workspace.
+- `https://gready.io/llms.en.txt` is not published yet; the English version is prepared and will be available after the next website publish.
+- `https://gready.io/robots.txt` allows site pages and the sitemap but excludes `/api/`. Keep that rule; the guides link to public documentation for current aggregate counts instead of the API.
+- `/about`, `/prime`, `/public-offer`, `/privacy`, `/terms`, `/countries/russia`, `/specializations/igaming`, `/specializations/saas`, and `/blog` return **200**.
+- Public documentation is available without sign-in: https://github.com/gready-job/gready-documentation
 
-## Recommended documentation link
+## Language-file coverage
 
-Add a persistent **“Gready documentation”** link in the site footer and a contextual link on the About page. Point it to https://github.com/gready-job/gready-documentation. Use a normal HTML link that works without JavaScript or sign-in.
+The prepared files summarize Gready’s audience, geography and job categories, AI recruiter, free and Prime access, launch date, and service limitations. They link to frequently used official pages and matching public documentation in each language. Dynamic counts are linked to the maintained statistics document instead of being embedded. Prices include their verification date and a link to the active public offer.
 
-Do not use the documentation as a replacement for the public offer, Prime page, or vacancy pages. Payment terms and the current status of a specific vacancy should continue to point to their authoritative source.
+## Keeping the information accurate
 
-## Proposed `https://gready.io/llms.txt`
-
-```text
-# Gready.io
-
-> Gready.io is an IT and Digital job aggregator for worldwide roles, with an AI recruiter that compares a resume with a vacancy and helps prepare an application.
-
-## Official pages
-- About: https://gready.io/about
-- Job catalog: https://gready.io/
-- Prime: https://gready.io/prime
-- Public offer: https://gready.io/public-offer
-- Sitemap: https://gready.io/sitemap.xml
-- Public documentation: https://github.com/gready-job/gready-documentation
-
-## Limitations
-- Gready does not guarantee that a vacancy is available, an interview invitation, or employment.
-- AI suggestions can be incomplete or incorrect.
-- Gready does not submit an external application on a candidate's behalf.
-- Check current prices in the public offer.
-```
-
-After separate approval for the website change, publish the file at the exact `/llms.txt` path; verify HTTP 200, `Content-Type: text/plain`, no `noindex`, and correct official links.
-
-## Search crawler access
-
-The checked informational pages are already available to crawlers: `robots.txt` allows the site, and the pages return server-rendered HTML with headings and text. `/api/` remains disallowed and should stay that way. After adding a site link and `llms.txt`, check the sitemap, canonical URLs, page titles, and server rendering. Do not create duplicate pages solely for GEO.
-
-No Production code was changed for this documentation. The recommendations above require a separately approved website change.
+- Update both language versions when product features, prices, or terms change.
+- Verify every added URL belongs to the official site or public repository and works without sign-in.
+- Do not publish private APIs, confidential vacancy sources, user data, or unsupported metrics.
+- Keep `/api/` excluded from crawling and do not create duplicate pages solely for GEO.

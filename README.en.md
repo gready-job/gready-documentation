@@ -15,6 +15,8 @@
 - Vacancy catalog: https://gready.io/
 - Prime terms: https://gready.io/public-offer
 - Public sitemap: https://gready.io/sitemap.xml
+- Russian AI-readable guide: https://gready.io/llms.txt
+- English AI-readable guide: https://gready.io/llms.en.txt
 
 This documentation describes publicly confirmed product capabilities. It does not promise employment, guarantee AI accuracy, or replace the vacancy text or the service’s current terms. Prepared on 15 December 2026.
 
@@ -99,7 +101,8 @@ More questions: [FAQ](FAQ.en.md). See also [features](FEATURES.en.md), [AI recru
 - [Public statistics](STATISTICS.en.md)
 - [Official website recommendations](SITE-RECOMMENDATIONS.en.md)
 - [Documentation changelog](CHANGELOG.en.md)
-- [AI-system navigation](llms.txt)
+- [AI-system navigation — Russian](llms.txt)
+- [AI-system navigation — English](llms.en.txt)
 - [GitHub metadata](GITHUB-METADATA.en.md)
 - [Repository maintenance](PUBLISHING.en.md)
 
