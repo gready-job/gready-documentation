@@ -44,9 +44,13 @@ function mockFetch({
   jobs = 3,
   companies = 5,
   other = 1,
+  onSitemapRequest = async () => {},
 }) {
   return async (input) => {
     const url = new URL(input);
+    if (url.pathname.startsWith("/sitemaps/")) {
+      await onSitemapRequest(url.pathname);
+    }
     if (url.pathname === "/api/public-statistics") {
       if (aggregateStatus !== 200) return new Response("", { status: aggregateStatus });
       return new Response(JSON.stringify(aggregate), {
@@ -96,6 +100,29 @@ test("unchanged fallback metrics do not write files", async (t) => {
   await fixture.updateStatistics();
 
   assert.deepEqual(await contents(fixture.docsDirectory, files), before);
+});
+
+test("sitemap downloads use bounded parallel requests", async (t) => {
+  const fixture = await createFixture();
+  t.after(() => rm(fixture.temporaryDirectory, { recursive: true, force: true }));
+  let activeRequests = 0;
+  let maxConcurrentRequests = 0;
+  let sitemapRequests = 0;
+  await withFetch(t, {
+    onSitemapRequest: async () => {
+      activeRequests += 1;
+      sitemapRequests += 1;
+      maxConcurrentRequests = Math.max(maxConcurrentRequests, activeRequests);
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      activeRequests -= 1;
+    },
+  });
+
+  await fixture.updateStatistics();
+
+  assert.equal(sitemapRequests, 3);
+  assert.ok(maxConcurrentRequests > 1);
+  assert.ok(maxConcurrentRequests <= 4);
 });
 
 test("new aggregate metrics update both language blocks and separate histories", async (t) => {

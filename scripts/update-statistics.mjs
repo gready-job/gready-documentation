@@ -5,7 +5,8 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const ORIGIN = "https://gready.io";
-const TIMEOUT_MS = 15_000;
+const TIMEOUT_MS = 60_000;
+const SITEMAP_CONCURRENCY = 4;
 const BLOCK_START = "<!-- BEGIN AUTO-UPDATED PUBLIC COUNTS -->";
 const BLOCK_END = "<!-- END AUTO-UPDATED PUBLIC COUNTS -->";
 const PRODUCT_BLOCK_START = "<!-- BEGIN AUTO-UPDATED PRODUCT COUNTS -->";
@@ -22,9 +23,16 @@ async function fetchResponse(url, accept = "application/json, application/xml, t
 }
 
 async function fetchText(url) {
-  const response = await fetchResponse(url);
-  if (!response.ok) throw new Error(`Public statistics request failed with HTTP ${response.status}.`);
-  return response.text();
+  try {
+    const response = await fetchResponse(url);
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    return await response.text();
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : "unknown request error";
+    throw new Error(`Public statistics request to ${url.pathname} failed: ${detail}`, { cause: error });
+  }
 }
 
 async function fetchPublicStatistics() {
@@ -89,6 +97,19 @@ function countUrlEntries(xml) {
 
 async function fetchSitemap(path) {
   return fetchText(new URL(path, ORIGIN));
+}
+
+async function mapWithConcurrency(items, concurrency, mapItem) {
+  const results = new Array(items.length);
+  let nextIndex = 0;
+  const workerCount = Math.min(concurrency, items.length);
+  await Promise.all(Array.from({ length: workerCount }, async () => {
+    while (nextIndex < items.length) {
+      const index = nextIndex++;
+      results[index] = await mapItem(items[index]);
+    }
+  }));
+  return results;
 }
 
 function samePublicMetrics(left, right) {
@@ -210,14 +231,16 @@ export async function updateStatistics() {
   }
 
   const counts = { openCatalog, vacancyUrls: 0, companyUrls: 0, otherUrls: 0 };
-  for (const url of sitemapUrls) {
+  const sitemapCounts = await mapWithConcurrency(sitemapUrls, SITEMAP_CONCURRENCY, async (url) => {
     const xml = await fetchSitemap(url.pathname);
     if (!xml.includes("<urlset")) {
       throw new Error("A child sitemap is not a URL set.");
     }
-    const count = countUrlEntries(xml);
-    if (url.pathname.startsWith("/sitemaps/jobs-")) counts.vacancyUrls += count;
-    else if (url.pathname.startsWith("/sitemaps/companies-")) counts.companyUrls += count;
+    return { pathname: url.pathname, count: countUrlEntries(xml) };
+  });
+  for (const { pathname, count } of sitemapCounts) {
+    if (pathname.startsWith("/sitemaps/jobs-")) counts.vacancyUrls += count;
+    else if (pathname.startsWith("/sitemaps/companies-")) counts.companyUrls += count;
     else counts.otherUrls += count;
   }
 
