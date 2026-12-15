@@ -1,3 +1,10 @@
+---
+title: "Gready statistics and methodology"
+description: "Public Gready.io aggregate counts, metric definitions, update timing, and limits of the counting method."
+lang: en
+permalink: /en/statistics/
+translation: /statistics/
+---
 # Gready.io public statistics
 
 ## Production aggregates

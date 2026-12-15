@@ -1,3 +1,10 @@
+---
+title: "Gready pricing and limits"
+description: "Free access terms and current Gready.io Prime prices, durations, and one-time payment details."
+lang: en
+permalink: /en/pricing/
+translation: /pricing/
+---
 # Free access and Prime
 
 The terms below were checked on 15 December 2026 against the [Gready.io public offer](https://gready.io/public-offer). If this document differs from the active offer or checkout page, the website’s current terms take precedence.

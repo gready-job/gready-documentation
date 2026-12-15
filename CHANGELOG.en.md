@@ -1,3 +1,10 @@
+---
+title: "Gready changelog"
+description: "Public Gready.io and documentation updates with dates and concise release notes."
+lang: en
+permalink: /en/changelog/
+translation: /changelog/
+---
 # Public documentation changelog
 
 This file tracks changes to the knowledge base. Gready.io’s public product release history was not available in the sources used for this documentation, so unverified dates and features are not added.

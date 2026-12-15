@@ -1,3 +1,10 @@
+---
+title: "Статистика Gready и методика"
+description: "Актуальные публичные агрегаты Gready.io, определения счётчиков и ограничения методики подсчёта."
+lang: ru
+permalink: /statistics/
+translation: /en/statistics/
+---
 # Публичная статистика Gready.io
 
 ## Агрегаты Production

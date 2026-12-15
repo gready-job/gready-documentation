@@ -1,0 +1,15 @@
+{% assign doc_lang = page.lang | default: "ru" %}
+{% if doc_lang contains "en" %}
+  {% assign docs_names = "Overview|About|Features|AI recruiter|Pricing|Job sources|Statistics|Comparison|Use cases|FAQ|Changelog" | split: "|" %}
+  {% assign docs_paths = "/en/|/en/about/|/en/features/|/en/ai-recruiter/|/en/pricing/|/en/job-sources/|/en/statistics/|/en/comparison/|/en/use-cases/|/en/faq/|/en/changelog/" | split: "|" %}
+{% else %}
+  {% assign docs_names = "Обзор|О продукте|Возможности|ИИ-рекрутер|Тарифы|Источники вакансий|Статистика|Сравнение|Сценарии использования|FAQ|История изменений" | split: "|" %}
+  {% assign docs_paths = "/|/about/|/features/|/ai-recruiter/|/pricing/|/job-sources/|/statistics/|/comparison/|/use-cases/|/faq/|/changelog/" | split: "|" %}
+{% endif %}
+<p class="sidebar-kicker">{% if doc_lang contains "en" %}Documentation{% else %}Документация{% endif %}</p>
+<nav class="docs-nav" aria-label="{% if doc_lang contains 'en' %}Documentation{% else %}Разделы документации{% endif %}">
+  {% for doc_name in docs_names %}
+    {% assign doc_path = docs_paths[forloop.index0] %}
+    <a href="{{ doc_path | relative_url }}"{% if page.url == doc_path %} aria-current="page"{% endif %}>{{ doc_name }}</a>
+  {% endfor %}
+</nav>

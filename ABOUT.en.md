@@ -1,3 +1,10 @@
+---
+title: "About Gready.io"
+description: "Learn who Gready.io serves and how it helps candidates find IT and Digital jobs in Russia and other countries."
+lang: en
+permalink: /en/about/
+translation: /about/
+---
 # About Gready.io
 
 **Gready.io is an IT and Digital job-search service with an AI recruiter for assessing resume-to-vacancy fit and preparing personalized application materials.** It serves candidates considering roles in Russia and other countries.

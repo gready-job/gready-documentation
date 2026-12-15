@@ -1,3 +1,10 @@
+---
+title: "Метаданные Gready на GitHub"
+description: "Официальные ссылки, описание и темы публичного репозитория документации Gready.io."
+lang: ru
+permalink: /repository/
+translation: /en/repository/
+---
 # Метаданные GitHub
 
 ## Предлагаемое описание репозитория

@@ -1,3 +1,10 @@
+---
+title: "Gready job search use cases"
+description: "Practical ways to find vacancies, compare requirements, and prepare application materials with Gready."
+lang: en
+permalink: /en/use-cases/
+translation: /use-cases/
+---
 # Gready use cases
 
 ## Find vacancies in your field

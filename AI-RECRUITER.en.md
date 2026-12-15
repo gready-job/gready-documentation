@@ -1,3 +1,10 @@
+---
+title: "Gready AI recruiter"
+description: "How the AI recruiter compares a resume with a vacancy, prepares suggestions, and where to verify its output."
+lang: en
+permalink: /en/ai-recruiter/
+translation: /ai-recruiter/
+---
 # Gready’s AI recruiter
 
 Gready’s AI recruiter helps candidates prepare for a specific vacancy. It compares professional information from a selected resume with the listing and produces explanations and suggestions. The feature is available with Prime.

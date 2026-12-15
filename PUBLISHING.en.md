@@ -1,3 +1,10 @@
+---
+title: "Gready documentation publishing"
+description: "How public documentation, aggregate statistics, and AI-readable files are maintained in the Gready repository."
+lang: en
+permalink: /en/repository/maintenance/
+translation: /repository/maintenance/
+---
 # Public documentation repository
 
 The package is published separately from the product source repository: https://github.com/gready-job/gready-documentation. It contains only prepared documentation, logos, the public-statistics script, public-count history, and the daily workflow.
