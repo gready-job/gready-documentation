@@ -30,20 +30,20 @@ This documentation describes publicly confirmed product capabilities. It does no
 
 <!-- BEGIN AUTO-UPDATED PUBLIC COUNTS -->
 - Last statistics change: **2026-12-15**
-- Active open-catalog vacancies from the public API: **66,751**
-- Vacancy pages in the public sitemap: **66,751**
-- Company pages in the public sitemap: **15,734**
+- Active open-catalog vacancies from the public API: **67,415**
+- Vacancy pages in the public sitemap: **67,417**
+- Company pages in the public sitemap: **15,987**
 - Other URLs in the public sitemap: **76**
 <!-- END AUTO-UPDATED PUBLIC COUNTS -->
 
 Gready launched on **27 October 2026**.
 
 <!-- BEGIN AUTO-UPDATED PRODUCT COUNTS -->
-- Latest Production snapshot: **Dec 15, 2026, 5:07 PM MSK**
-- Active vacancies, total: **107,690**
-- Open-catalog vacancies: **66,751**
-- Prime vacancies: **40,939**
-- Distinct company labels: **16,358**
+- Latest Production snapshot: **Dec 15, 2026, 9:00 PM MSK**
+- Active vacancies, total: **108,601**
+- Open-catalog vacancies: **67,415**
+- Prime vacancies: **41,186**
+- Distinct company labels: **16,608**
 - Source labels with active vacancies: **184**
 <!-- END AUTO-UPDATED PRODUCT COUNTS -->
 
