@@ -128,7 +128,7 @@ for (const required of expectedPages()) {
   try { await access(join(root, required)); } catch { errors.push(`missing required page ${required}`); }
 }
 
-for (const required of ["robots.txt", "sitemap.xml", "llms.txt", "llms.en.txt", "assets/docs.css", "assets/docs.js"]) {
+for (const required of ["CNAME", "robots.txt", "sitemap.xml", "llms.txt", "llms.en.txt", "assets/docs.css", "assets/docs.js"]) {
   try { await access(join(root, required)); } catch { errors.push(`missing required public file ${required}`); }
 }
 
