@@ -1,20 +1,23 @@
 :root {
   color-scheme: light;
-  --brand: #1d4ed8;
-  --brand-strong: #1742bd;
-  --page: #f5f7fb;
+  --brand: #2457f5;
+  --brand-strong: #1946d8;
+  --page: #f7f7f7;
   --surface: #ffffff;
-  --surface-subtle: #f0f3f9;
-  --line: #e2e7f0;
-  --line-strong: #cbd4e2;
-  --ink: #182338;
-  --ink-soft: #4d5a70;
-  --ink-muted: #718096;
-  --focus: #1d4ed8;
-  --code: #eff3f9;
-  --shadow: 0 10px 30px rgb(24 35 56 / 5%);
-  --font-sans: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --surface-subtle: #f0f0f0;
+  --line: #e3e3e3;
+  --line-strong: #d1d1d1;
+  --ink: #171717;
+  --ink-soft: #626262;
+  --ink-muted: #777777;
+  --focus: #2457f5;
+  --code: #f1f1f1;
+  --shadow: 0 10px 30px rgb(0 0 0 / 5%);
+  --font-sans: "SF Pro Display", -apple-system, "Onest", BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "SFMono-Regular", ui-monospace, Menlo, monospace;
+  --radius-compact: 16px;
+  --radius-control: 22px;
+  --radius-surface: 28px;
   --header-height: 68px;
   --content-width: 780px;
   font-family: var(--font-sans);
@@ -26,17 +29,19 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #111827;
-  --surface: #172033;
-  --surface-subtle: #202b40;
-  --line: #2b3850;
-  --line-strong: #3a4962;
-  --ink: #e8edf6;
-  --ink-soft: #bdc7d8;
-  --ink-muted: #93a1b7;
-  --focus: #82a7ff;
-  --code: #202b40;
-  --shadow: 0 10px 30px rgb(0 0 0 / 15%);
+  --brand: #89b6ff;
+  --brand-strong: #a5c6ff;
+  --page: #121110;
+  --surface: #1b1a19;
+  --surface-subtle: #252422;
+  --line: #34322f;
+  --line-strong: #48453f;
+  --ink: #f3f1ee;
+  --ink-soft: #d0cdc8;
+  --ink-muted: #a5a19b;
+  --focus: #89b6ff;
+  --code: #232220;
+  --shadow: 0 10px 30px rgb(0 0 0 / 20%);
 }
 
 * { box-sizing: border-box; }
@@ -49,6 +54,7 @@ body {
   color: var(--ink);
   font-size: 16px;
   line-height: 1.65;
+  letter-spacing: -.011em;
 }
 a { color: var(--brand); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--brand-strong); }
@@ -63,7 +69,7 @@ button { color: inherit; font: inherit; }
   left: 12px;
   transform: translateY(-160%);
   padding: 10px 14px;
-  border-radius: 6px;
+  border-radius: var(--radius-compact);
   background: var(--ink);
   color: var(--surface);
   font-size: 14px;
@@ -99,7 +105,7 @@ button { color: inherit; font: inherit; }
   align-items: center;
   gap: 7px;
   padding: 0 12px;
-  border-radius: 5px;
+  border-radius: var(--radius-control);
   color: var(--ink-soft);
   font-size: 13px;
   font-weight: 600;
@@ -116,7 +122,7 @@ button { color: inherit; font: inherit; }
   align-items: center;
   justify-content: center;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: var(--surface);
   cursor: pointer;
   transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
@@ -133,7 +139,7 @@ button { color: inherit; font: inherit; }
   align-items: center;
   justify-content: center;
   padding: 0 11px;
-  border-radius: 5px;
+  border-radius: var(--radius-control);
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: 12px;
@@ -180,7 +186,7 @@ button { color: inherit; font: inherit; }
   align-items: center;
   padding: 8px 12px;
   border-left: 2px solid transparent;
-  border-radius: 0 5px 5px 0;
+  border-radius: 0 var(--radius-compact) var(--radius-compact) 0;
   color: var(--ink-soft);
   font-size: 14px;
   font-weight: 500;
@@ -239,7 +245,7 @@ button { color: inherit; font: inherit; }
   margin: 24px 0 30px;
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: var(--radius-compact);
   border-spacing: 0;
   background: var(--surface);
   box-shadow: var(--shadow);
@@ -253,7 +259,7 @@ button { color: inherit; font: inherit; }
 .docs-content code {
   padding: .16em .38em;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 8px;
   background: var(--code);
   color: var(--ink);
   font-family: var(--font-mono);
@@ -265,7 +271,7 @@ button { color: inherit; font: inherit; }
   padding: 20px;
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: var(--radius-compact);
   background: var(--code);
   color: var(--ink);
   font-size: 13px;
