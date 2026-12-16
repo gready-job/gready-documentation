@@ -10,11 +10,11 @@ translation: /statistics/
 ## Production aggregates
 
 <!-- BEGIN AUTO-UPDATED PRODUCT COUNTS -->
-- Latest Production snapshot: **Dec 15, 2026, 9:00 PM MSK**
-- Active vacancies, total: **108,601**
-- Open-catalog vacancies: **67,415**
-- Prime vacancies: **41,186**
-- Distinct company labels: **16,608**
+- Latest Production snapshot: **Dec 16, 2026, 6:50 AM MSK**
+- Active vacancies, total: **110,427**
+- Open-catalog vacancies: **68,963**
+- Prime vacancies: **41,464**
+- Distinct company labels: **17,222**
 - Source labels with active vacancies: **184**
 <!-- END AUTO-UPDATED PRODUCT COUNTS -->
 
@@ -27,10 +27,10 @@ Company labels are distinct stored text labels; spelling variants and aliases ar
 Open-catalog and sitemap counts update separately from the full Production snapshot above, so their values may reflect a later time.
 
 <!-- BEGIN AUTO-UPDATED PUBLIC COUNTS -->
-- Last statistics change: **2026-12-15**
-- Active open-catalog vacancies from the public API: **67,415**
-- Vacancy pages in the public sitemap: **67,417**
-- Company pages in the public sitemap: **15,987**
+- Last statistics change: **2026-12-16**
+- Active open-catalog vacancies from the public API: **68,963**
+- Vacancy pages in the public sitemap: **68,963**
+- Company pages in the public sitemap: **16,537**
 - Other URLs in the public sitemap: **76**
 <!-- END AUTO-UPDATED PUBLIC COUNTS -->
 
