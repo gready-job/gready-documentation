@@ -29,21 +29,21 @@ translation: /
 This documentation describes publicly confirmed product capabilities. It does not promise employment, guarantee AI accuracy, or replace the vacancy text or the service’s current terms. Prepared on 15 December 2026.
 
 <!-- BEGIN AUTO-UPDATED PUBLIC COUNTS -->
-- Last statistics change: **2026-12-21**
-- Active open-catalog vacancies from the public API: **81,453**
-- Vacancy pages in the public sitemap: **81,453**
-- Company pages in the public sitemap: **19,851**
-- Other URLs in the public sitemap: **79**
+- Last statistics change: **2026-12-22**
+- Active open-catalog vacancies from the public API: **81,501**
+- Vacancy pages in the public sitemap: **81,501**
+- Company pages in the public sitemap: **20,032**
+- Other URLs in the public sitemap: **80**
 <!-- END AUTO-UPDATED PUBLIC COUNTS -->
 
 Gready launched on **27 October 2026**.
 
 <!-- BEGIN AUTO-UPDATED PRODUCT COUNTS -->
-- Latest Production snapshot: **Dec 21, 2026, 6:59 AM MSK**
-- Active vacancies, total: **126,384**
-- Open-catalog vacancies: **81,453**
-- Prime vacancies: **44,931**
-- Distinct company labels: **20,670**
+- Latest Production snapshot: **Dec 22, 2026, 6:56 AM MSK**
+- Active vacancies, total: **127,134**
+- Open-catalog vacancies: **81,501**
+- Prime vacancies: **45,633**
+- Distinct company labels: **20,844**
 - Source labels with active vacancies: **214**
 <!-- END AUTO-UPDATED PRODUCT COUNTS -->
 
