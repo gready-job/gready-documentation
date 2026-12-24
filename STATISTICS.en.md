@@ -10,12 +10,12 @@ translation: /statistics/
 ## Production aggregates
 
 <!-- BEGIN AUTO-UPDATED PRODUCT COUNTS -->
-- Latest Production snapshot: **Dec 22, 2026, 6:56 AM MSK**
-- Active vacancies, total: **127,134**
-- Open-catalog vacancies: **81,501**
-- Prime vacancies: **45,633**
-- Distinct company labels: **20,844**
-- Source labels with active vacancies: **214**
+- Latest Production snapshot: **Dec 24, 2026, 6:56 AM MSK**
+- Active vacancies, total: **133,504**
+- Open-catalog vacancies: **86,634**
+- Prime vacancies: **46,870**
+- Distinct company labels: **21,882**
+- Source labels with active vacancies: **221**
 <!-- END AUTO-UPDATED PRODUCT COUNTS -->
 
 The counts include approved, active listings and exclude demos. The open/Prime split follows the catalog’s current visibility rules.
@@ -27,11 +27,11 @@ Company labels are distinct stored text labels; spelling variants and aliases ar
 Open-catalog and sitemap counts update separately from the full Production snapshot above, so their values may reflect a later time.
 
 <!-- BEGIN AUTO-UPDATED PUBLIC COUNTS -->
-- Last statistics change: **2026-12-22**
-- Active open-catalog vacancies from the public API: **81,501**
-- Vacancy pages in the public sitemap: **81,501**
-- Company pages in the public sitemap: **20,032**
-- Other URLs in the public sitemap: **80**
+- Last statistics change: **2026-12-24**
+- Active open-catalog vacancies from the public API: **86,634**
+- Vacancy pages in the public sitemap: **86,634**
+- Company pages in the public sitemap: **21,055**
+- Other URLs in the public sitemap: **82**
 <!-- END AUTO-UPDATED PUBLIC COUNTS -->
 
 Sitemap counts measure indexable URLs. These methods differ: URL counts do not replace active catalog records, and company-page URLs do not equal distinct company labels in the database.
