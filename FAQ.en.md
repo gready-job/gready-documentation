@@ -7,7 +7,7 @@ translation: /faq/
 ---
 # Gready.io FAQ
 
-These answers use Gready.io’s public information as checked on 15 December 2026. Consult the current website for terms that may change.
+These answers use Gready.io’s public information as checked on 15 December 2026. The description of vacancy freshness checks has been supplemented with information from 25 December 2026. Consult the current website for terms that may change.
 
 ## 1. What is Gready.io?
 
@@ -33,9 +33,11 @@ Yes. Use the work-arrangement filter and check country, time-zone, and work-auth
 
 The catalog combines employer postings, company career pages, and approved public sources. A listing may identify its source where applicable.
 
-## 7. Are all vacancies guaranteed to be current?
+## 7. How does Gready check whether vacancies are still current?
 
-No. Employers or external sites may change or close listings. Confirm availability with the original source before applying.
+All vacancy sources are queued for freshness checks every day. The date of the last successful check is displayed at the bottom of the vacancy page. If a check fails, an administrator receives an alert. A vacancy can remain active for at most 30 days after its last successful check without its availability being reconfirmed.
+
+This reduces the risk of outdated listings but does not guarantee that every vacancy is still open when viewed: employers or external sites may change or close a listing between checks. Confirm availability with the original source before applying. See [Job sources](JOB-SOURCES.en.md) for details.
 
 ## 8. Do I have to pay to browse the catalog?
 

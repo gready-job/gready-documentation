@@ -1,6 +1,6 @@
 ---
 title: "Gready vacancy sources"
-description: "Learn which listings appear in Gready.io, where vacancy data comes from, and how to check original sources."
+description: "Learn which listings appear in Gready.io, how their freshness is checked, and how to verify information with original sources."
 lang: en
 permalink: /en/job-sources/
 translation: /job-sources/
@@ -32,9 +32,18 @@ Some categories use public sources whose terms permit displaying relevant listin
 
 These examples do not guarantee that the catalog currently contains a vacancy from every source. The catalog changes over time.
 
+## How Gready keeps vacancy listings current
+
+- **Daily check queue.** All vacancy sources are queued for freshness checks every day. Being queued does not mean that every check will necessarily complete successfully on the same day.
+- **Last check date.** The date of the last successful freshness check is displayed at the bottom of the vacancy page. This is not the listing’s publication date.
+- **Failure alerts.** If a check fails, the system notifies an administrator. A failed check or absence from one incomplete or limited update does not, by itself, establish that a vacancy has closed.
+- **Maximum time without reconfirmation: 30 days.** A vacancy cannot remain active in the catalog for more than 30 days after its last successful check without its availability being reconfirmed. This is a maximum period without confirmation, not a guaranteed period of availability.
+
+Employers or external sites may change or close a listing between checks. Even a recently checked listing does not guarantee that applications are still being accepted. Confirm availability with the original source before applying.
+
 ## Reading a vacancy card
 
-- Check the vacancy date and terms in the original listing.
+- Check the last check date at the bottom of the vacancy page, and the publication date and terms in the original listing.
 - Follow the source link where available.
 - Confirm the employer, currency, schedule, location, and application method.
 - Do not assume that an imported vacancy is still open without checking its source.
