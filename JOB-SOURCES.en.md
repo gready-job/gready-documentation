@@ -37,7 +37,7 @@ These examples do not guarantee that the catalog currently contains a vacancy fr
 - **Daily check queue.** All vacancy sources are queued for freshness checks every day. Being queued does not mean that every check will necessarily complete successfully on the same day.
 - **Last check date.** The date of the last successful freshness check is displayed at the bottom of the vacancy page. This is not the listing’s publication date.
 - **Failure alerts.** If a check fails, the system notifies an administrator. A failed check or absence from one incomplete or limited update does not, by itself, establish that a vacancy has closed.
-- **Maximum time without reconfirmation: 30 days.** A vacancy cannot remain active in the catalog for more than 30 days after its last successful check without its availability being reconfirmed. This is a maximum period without confirmation, not a guaranteed period of availability.
+- **30-day freshness rule.** For sources subject to the 30-day rule, listings are archived if their availability has not been reconfirmed for more than 30 days and the check reliably establishes that the listing is absent. If checks fail or updates are incomplete, listings may remain active longer; the rules depend on the source.
 
 Employers or external sites may change or close a listing between checks. Even a recently checked listing does not guarantee that applications are still being accepted. Confirm availability with the original source before applying.
 

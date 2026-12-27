@@ -35,7 +35,7 @@ The catalog combines employer postings, company career pages, and approved publi
 
 ## 7. How does Gready check whether vacancies are still current?
 
-All vacancy sources are queued for freshness checks every day. The date of the last successful check is displayed at the bottom of the vacancy page. If a check fails, an administrator receives an alert. A vacancy can remain active for at most 30 days after its last successful check without its availability being reconfirmed.
+All vacancy sources are queued for freshness checks every day. The date of the last successful check is displayed at the bottom of the vacancy page. If a check fails, an administrator receives an alert. For sources subject to the 30-day rule, listings are archived if their availability has not been reconfirmed for more than 30 days and the check reliably establishes that the listing is absent. If checks fail or updates are incomplete, listings may remain active longer; the rules depend on the source.
 
 This reduces the risk of outdated listings but does not guarantee that every vacancy is still open when viewed: employers or external sites may change or close a listing between checks. Confirm availability with the original source before applying. See [Job sources](JOB-SOURCES.en.md) for details.
 

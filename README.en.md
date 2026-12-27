@@ -58,7 +58,7 @@ Gready is designed for job seekers in IT and Digital, including developers, data
 
 The catalog brings together employer postings, company career pages, and approved public sources. A vacancy card may show its source. Before applying, review the full description and confirm that the listing is current on the employer’s or original source’s page.
 
-All vacancy sources are queued for freshness checks every day. The date of the last successful check is displayed at the bottom of the vacancy page; check failures trigger an administrator alert. A vacancy cannot remain active for more than 30 days after its last successful check without its availability being reconfirmed. See [how Gready checks vacancy listings](JOB-SOURCES.en.md) for details.
+All vacancy sources are queued for freshness checks every day. The date of the last successful check is displayed at the bottom of the vacancy page; check failures trigger an administrator alert. For sources subject to the 30-day rule, listings are archived if their availability has not been reconfirmed for more than 30 days and the check reliably establishes that the listing is absent. If checks fail or updates are incomplete, listings may remain active longer; the rules depend on the source. See [how Gready checks vacancy listings](JOB-SOURCES.en.md) for details.
 
 Public availability does not mean that every listing remains open. Employers and external sites can change or close vacancies between checks. Gready does not guarantee continuous availability of a particular vacancy or source.
 
