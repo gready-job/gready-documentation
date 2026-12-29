@@ -14,13 +14,13 @@ Base URL: https://gready.io/
 ### Current vacancy statistics
 
 <!-- BEGIN AUTO-UPDATED LLMS STATISTICS -->
-- Production snapshot updated: **December 28, 2026 at 7:02 AM MSK**
-- Active vacancies in total: **142,813**
-- Open-catalog vacancies: **96,043**
-- Additional Prime vacancies: **46,770**
-- Prime catalog increase over the open catalog: **48.7%** (Prime vacancies ÷ open-catalog vacancies × 100)
-- Distinct company-name labels: **23,422** (stored labels; aliases are not merged, so this is not a normalized company count)
-- Source labels with active vacancies: **221** (distinct non-empty labels, not a normalized count of source organizations)
+- Production snapshot updated: **December 29, 2026 at 8:05 AM MSK**
+- Active vacancies in total: **145,273**
+- Open-catalog vacancies: **97,959**
+- Additional Prime vacancies: **47,314**
+- Prime catalog increase over the open catalog: **48.3%** (Prime vacancies ÷ open-catalog vacancies × 100)
+- Distinct company-name labels: **24,031** (stored labels; aliases are not merged, so this is not a normalized company count)
+- Source labels with active vacancies: **227** (distinct non-empty labels, not a normalized count of source organizations)
 <!-- END AUTO-UPDATED LLMS STATISTICS -->
 
 - The total is the sum of open-catalog and Prime vacancies. Sitemap URLs, company labels, and source labels are separate metrics.
