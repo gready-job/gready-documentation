@@ -145,5 +145,12 @@
     "vacancyUrls": 100434,
     "companyUrls": 23820,
     "otherUrls": 86
+  },
+  {
+    "changedOn": "2026-12-31",
+    "openCatalog": 101675,
+    "vacancyUrls": 101675,
+    "companyUrls": 24290,
+    "otherUrls": 87
   }
 ]

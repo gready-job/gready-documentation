@@ -159,5 +159,14 @@
     "companyLabels": 24703,
     "activeSourceLabels": 227,
     "recordedOn": "2026-12-30"
+  },
+  {
+    "asOf": "2026-12-31T03:57:58.833Z",
+    "activeVacancies": 149902,
+    "openCatalogVacancies": 101675,
+    "primeVacancies": 48227,
+    "companyLabels": 25181,
+    "activeSourceLabels": 229,
+    "recordedOn": "2026-12-31"
   }
 ]
